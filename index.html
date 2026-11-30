@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlockCraft Studio — Crie plugins para Minecraft sem programar</title>
+  <meta name="description" content="Crie plugins para Minecraft Java com blocos visuais, sem saber programar. Tutoriais e documentação em português e inglês.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="BlockCraft Studio">
+        <span class="brand-mark">⛏</span>
+        <span class="brand-text">BlockCraft <strong>Studio</strong></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#home" data-nav="home" data-i18n="nav.home">Início</a>
+        <a href="#editor" data-nav="editor" data-i18n="nav.editor">Editor</a>
+        <a href="#tutorials" data-nav="tutorials" data-i18n="nav.tutorials">Tutoriais</a>
+        <a href="#docs" data-nav="docs" data-i18n="nav.docs">Documentação</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang-btn="pt" title="Português">🇧🇷 <span>PT</span></button>
+          <button type="button" data-lang-btn="en" title="English">🇺🇸 <span>EN</span></button>
+        </div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-glow"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="badge"><span class="badge-dot"></span><span data-i18n="hero.badge">100% gratuito • sem precisar programar</span></span>
+            <h1><span data-i18n="hero.title1">Crie plugins para</span><br><span class="gradient-text" data-i18n="hero.title2">Minecraft Java</span></h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Monte comandos, eventos e itens com habilidades usando blocos — igual no Scratch. Sem Java, sem compilador, sem dor de cabeça.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#editor" data-i18n="hero.cta">Abrir o editor</a>
+              <a class="btn btn-ghost btn-lg" href="#tutorials" data-i18n="hero.cta2">Ver tutoriais</a>
+            </div>
+            <p class="hero-note" data-i18n="hero.note">Funciona em servidores Paper e Spigot 1.20+</p>
+            <div class="hero-stats">
+              <div><strong>40+</strong><span data-i18n="hero.stat1">blocos prontos</span></div>
+              <div><strong>2</strong><span data-i18n="hero.stat2">idiomas</span></div>
+              <div><strong>∞</strong><span data-i18n="hero.stat3">sem custo</span></div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-titlebar"><span></span><span></span><span></span><em>BlockCraft Studio</em></div>
+              <div class="mock-body">
+                <div class="mock-block green">comando /<b>ola</b></div>
+                <div class="mock-block blue">Enviar mensagem para <b>quem executou</b></div>
+                <div class="mock-block teal">texto <b>"Olá, $player!"</b></div>
+                <div class="mock-connector"></div>
+                <div class="mock-block purple">Criar item <b>Varinha Mágica</b></div>
+                <div class="mock-block yellow">Quando <b>clique direito</b></div>
+                <div class="mock-block blue">Curar jogador</div>
+              </div>
+              <div class="mock-status">✓ JSON gerado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-heading">
+          <h2 data-i18n="features.title">Tudo que você precisa para criar</h2>
+          <p data-i18n="features.subtitle">Uma forma simples de transformar ideias em coisas que funcionam de verdade no seu servidor.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card"><span class="feature-icon">🧩</span><h3 data-i18n="feature1.title">Blocos estilo Scratch</h3><p data-i18n="feature1.desc">Arraste, conecte e configure. A lógica aparece na frente dos seus olhos, sem linhas de código.</p></article>
+          <article class="feature-card"><span class="feature-icon">⚙️</span><h3 data-i18n="feature2.title">Plugins de verdade</h3><p data-i18n="feature2.desc">Seus blocos viram um arquivo que o motor lê no servidor. Comandos, eventos e itens funcionando de verdade.</p></article>
+          <article class="feature-card"><span class="feature-icon">📚</span><h3 data-i18n="feature3.title">Aprenda enquanto cria</h3><p data-i18n="feature3.desc">Tutoriais passo a passo e documentação completa, em português e inglês.</p></article>
+          <article class="feature-card"><span class="feature-icon">☁️</span><h3 data-i18n="feature4.title">Sem instalar nada</h3><p data-i18n="feature4.desc">Tudo roda no navegador. Baixe o JSON, coloque na pasta do servidor e pronto.</p></article>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-heading">
+          <h2 data-i18n="steps.title">Como funciona</h2>
+          <p data-i18n="steps.subtitle">Três passos entre sua ideia e um plugin rodando.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span>01</span><h3 data-i18n="step1.title">1. Monte com blocos</h3><p data-i18n="step1.desc">Escolha um comando, um evento ou um item e conecte as ações que ele deve executar.</p></article>
+          <article class="step-card"><span>02</span><h3 data-i18n="step2.title">2. Baixe o arquivo</h3><p data-i18n="step2.desc">O site gera um arquivo .mcplugin.json com tudo que você criou.</p></article>
+          <article class="step-card"><span>03</span><h3 data-i18n="step3.title">3. Coloque no servidor</h3><p data-i18n="step3.desc">Instale o motor uma vez e jogue o arquivo na pasta. Use /blockcraft reload.</p></article>
+        </div>
+      </div>
+
+      <div class="container section cta-section">
+        <div class="cta-card">
+          <div>
+            <h2 data-i18n="cta.title">Pronto para criar seu primeiro plugin?</h2>
+            <p data-i18n="cta.desc">Leva menos de 5 minutos. O primeiro tutorial te guia o caminho todo.</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="#tutorials" data-i18n="cta.button">Começar agora</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDITOR ================= -->
+    <section class="view" id="view-editor">
+      <div class="container editor-head">
+        <div>
+          <h1 data-i18n="editor.title">Editor de blocos</h1>
+          <p data-i18n="editor.subtitle">Arraste blocos da esquerda e monte seu plugin.</p>
+        </div>
+        <span class="editor-tip-chip">💡 <span data-i18n="editor.tip">Dica: blocos de comando, evento e item são a base.</span></span>
+      </div>
+
+      <div class="editor-shell">
+        <div class="editor-toolbar">
+          <div class="project-fields">
+            <label><span data-i18n="editor.name">Nome do plugin</span><input id="projectName" type="text" value="Meu Plugin" maxlength="48"></label>
+            <label class="small"><span data-i18n="editor.version">Versão</span><input id="projectVersion" type="text" value="1.0.0" maxlength="16"></label>
+            <label><span data-i18n="editor.author">Autor</span><input id="projectAuthor" type="text" placeholder="" maxlength="32"></label>
+            <label class="small"><span data-i18n="editor.gameVersion">Versão do Minecraft</span>
+              <select id="gameVersion">
+                <option value="1.20">1.20</option>
+                <option value="1.20.1" selected>1.20.1</option>
+                <option value="1.20.4">1.20.4</option>
+                <option value="1.20.6">1.20.6</option>
+                <option value="1.21">1.21</option>
+                <option value="1.21.4">1.21.4</option>
+                <option value="1.21.8">1.21.8</option>
+              </select>
+            </label>
+          </div>
+          <div class="toolbar-buttons">
+            <button type="button" class="btn btn-sm" id="btnNew" data-i18n="editor.new">Novo</button>
+            <button type="button" class="btn btn-sm" id="btnSave" data-i18n="editor.save">Salvar</button>
+            <button type="button" class="btn btn-sm" id="btnProjects" data-i18n="editor.projects">Meus projetos</button>
+            <button type="button" class="btn btn-sm" id="btnImport" data-i18n="editor.import">Importar</button>
+            <button type="button" class="btn btn-sm" id="btnExport" data-i18n="editor.export">Exportar .json</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnExportJar" data-i18n="editor.exportJar">Exportar .jar</button>
+            <button type="button" class="btn btn-sm icon-btn" id="btnUndo" data-i18n-title="editor.undo" title="Desfazer">↶</button>
+            <button type="button" class="btn btn-sm icon-btn" id="btnRedo" data-i18n-title="editor.redo" title="Refazer">↷</button>
+            <button type="button" class="btn btn-sm icon-btn danger" id="btnClear" data-i18n-title="editor.clear" title="Limpar tudo">🗑</button>
+          </div>
+        </div>
+
+        <div class="editor-main">
+          <div id="blocklyDiv" class="blockly-canvas"></div>
+          <aside class="editor-side">
+            <div class="side-card status-card">
+              <div class="side-card-head"><span class="side-dot"></span><strong id="statusLabel">Status</strong></div>
+              <p id="statusText" class="status-text"></p>
+              <div id="statusErrors" class="error-list"></div>
+              <p class="blocks-counter"><span id="blocksCount">0</span> <span data-i18n="editor.blocks">blocos no projeto</span></p>
+            </div>
+            <div class="side-card preview-card">
+              <div class="side-card-head"><strong data-i18n="editor.preview">JSON gerado</strong><button type="button" id="btnCopyJson" class="mini-btn" data-i18n="common.copy">Copiar</button></div>
+              <p class="preview-hint" data-i18n="editor.previewHint">Este é o arquivo que vai para o servidor.</p>
+              <pre id="jsonPreview" class="json-preview">{}</pre>
+            </div>
+          </aside>
+        </div>
+        <p class="mobile-hint" data-i18n="editor.mobileHint">Para a melhor experiência, use uma tela maior.</p>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </section>
+
+    <!-- ================= TUTORIAIS ================= -->
+    <section class="view" id="view-tutorials">
+      <div class="container">
+        <div class="page-heading">
+          <h1 data-i18n="tut.title">Tutoriais</h1>
+          <p data-i18n="tut.subtitle">Aprenda fazendo. Cada lição termina com algo funcionando no seu servidor.</p>
+        </div>
+        <div class="filters" id="tutorialFilters">
+          <button type="button" class="filter-chip active" data-filter="all" data-i18n="tut.all">Todos</button>
+          <button type="button" class="filter-chip" data-filter="beginner" data-i18n="tut.beginner">Iniciante</button>
+          <button type="button" class="filter-chip" data-filter="intermediate" data-i18n="tut.intermediate">Intermediário</button>
+        </div>
+        <div class="tutorial-grid" id="tutorialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= DOCUMENTAÇÃO ================= -->
+    <section class="view" id="view-docs">
+      <div class="container">
+        <div class="page-heading">
+          <h1 data-i18n="docs.title">Documentação</h1>
+          <p data-i18n="docs.subtitle">Tudo sobre o editor, os blocos e como rodar seu plugin no servidor.</p>
+        </div>
+        <div class="docs-layout">
+          <aside class="docs-sidebar">
+            <input type="search" id="docsSearch" class="docs-search" data-i18n-placeholder="docs.search" placeholder="Buscar na documentação...">
+            <nav id="docsNav" aria-label="Seções da documentação"></nav>
+          </aside>
+          <article class="docs-content" id="docsContent"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="#home"><span class="brand-mark">⛏</span><span class="brand-text">BlockCraft <strong>Studio</strong></span></a>
+        <p data-i18n="footer.desc">Feito para quem tem ideias, não para quem decorou sintaxe.</p>
+      </div>
+      <div class="footer-links">
+        <strong data-i18n="footer.links">Links úteis</strong>
+        <a href="#editor" data-i18n="nav.editor">Editor</a>
+        <a href="#tutorials" data-i18n="nav.tutorials">Tutoriais</a>
+        <a href="#docs" data-i18n="nav.docs">Documentação</a>
+        <a href="https://github.com/" target="_blank" rel="noopener" data-i18n="nav.github">Código fonte</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">BlockCraft Studio · MIT License · 2026</div>
+  </footer>
+
+  <div id="modalRoot" class="modal-root" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Blockly 11.2.2 (cópia local — funciona sem internet) -->
+  <script src="vendor/blockly/blockly_compressed.js"></script>
+  <script src="vendor/blockly/blocks_compressed.js"></script>
+  <script src="vendor/blockly/msg/en.js"></script>
+  <script>window.__blocklyEnMsg = Object.assign({}, Blockly.Msg);</script>
+  <script src="vendor/blockly/msg/pt-br.js"></script>
+  <script>window.__blocklyPtMsg = Object.assign({}, Blockly.Msg);</script>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/compiler.js"></script>
+  <script src="js/examples.js"></script>
+  <script src="js/tutorials-data.js"></script>
+  <script src="js/docs-data.js"></script>
+  <script src="js/engine-bytes.js"></script>
+  <script src="js/jar-builder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

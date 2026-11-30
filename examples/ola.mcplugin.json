@@ -1,0 +1,42 @@
+{
+  "format": "mcplugin@1",
+  "name": "Olá Mundo",
+  "version": "1.0.0",
+  "author": "BlockCraft Studio",
+  "generatedBy": "BlockCraft Studio",
+  "commands": [
+    {
+      "name": "ola",
+      "description": "Comando ola criado com BlockCraft Studio",
+      "permission": "none",
+      "aliases": [],
+      "body": [
+        {
+          "op": "send_message",
+          "target": "player",
+          "text": "Olá, $player! Bem-vindo ao servidor."
+        },
+        {
+          "op": "play_sound",
+          "sound": "ENTITY_PLAYER_LEVELUP",
+          "volume": 1,
+          "pitch": 1
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "trigger": "player_join",
+      "filter": "",
+      "body": [
+        {
+          "op": "send_message",
+          "target": "all",
+          "text": "§a$player entrou no servidor!"
+        }
+      ]
+    }
+  ],
+  "items": []
+}

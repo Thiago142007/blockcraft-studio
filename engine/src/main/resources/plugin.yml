@@ -1,0 +1,21 @@
+name: BlockCraftEngine
+version: 1.0.0
+main: com.blockcraft.engine.BlockCraftEngine
+api-version: 1.20
+author: BlockCraft Studio
+description: Motor universal que executa plugins .mcplugin.json criados no BlockCraft Studio.
+
+commands:
+  blockcraft:
+    description: Gerencia os plugins BlockCraft
+    usage: /blockcraft <reload|list|give> [id] [jogador]
+    permission: blockcraft.admin
+    aliases: [bcraft]
+
+permissions:
+  blockcraft.admin:
+    description: Permite usar /blockcraft
+    default: op
+  blockcraft.give:
+    description: Permite entregar itens criados
+    default: op
