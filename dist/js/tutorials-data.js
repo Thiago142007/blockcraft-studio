@@ -440,6 +440,91 @@
         en: 'Several commands run in sequence as if they were a datapack file.',
       },
     },
+    {
+      id: 'race',
+      level: 'beginner',
+      minutes: 5,
+      icon: '🧝',
+      example: 'race',
+      title: { pt: 'Criando sua primeira raça', en: 'Creating your first race' },
+      desc: { pt: 'Defina uma raça com nome, ícone e um efeito passivo.', en: 'Define a race with name, icon and a passive effect.' },
+      objective: {
+        pt: 'Criar a raça Elfo com regeneração passiva ao entrar no servidor.',
+        en: 'Create the Elf race with passive regeneration on join.',
+      },
+      steps: [
+        { title: { pt: '1. Abra Raças', en: '1. Open Races' }, text: { pt: 'Pegue o bloco "Criar raça" na nova categoria Raças.', en: 'Grab the "Create race" block in the new Races category.' } },
+        { title: { pt: '2. Preencha os dados', en: '2. Fill in the data' }, text: { pt: 'Use id elfo, nome Elfo e ícone EMERALD.', en: 'Use id elf, name Elf and icon EMERALD.' } },
+        { title: { pt: '3. Passivo', en: '3. Passive' }, text: { pt: 'Coloque "Aplicar efeito" REGENERATION dentro do espaço "passivo".', en: 'Put an "Apply effect" REGENERATION block inside "passive".' } },
+        { title: { pt: '4. Teste', en: '4. Test' }, text: { pt: 'Use /blockcraft race ou /race para ver sua raça atual.', en: 'Use /blockcraft race or /race to see your current race.' } },
+      ],
+      tip: { pt: 'A raça fica salva no PDC do jogador e volta após reconectar.', en: 'The race is stored in the player PDC and returns after reconnecting.' },
+      result: { pt: 'O jogador recebe regeneração automaticamente ao entrar.', en: 'The player receives regeneration automatically on join.' },
+    },
+    {
+      id: 'raceability',
+      level: 'intermediate',
+      minutes: 7,
+      icon: '✨',
+      example: 'raceability',
+      title: { pt: 'Raça com habilidade', en: 'Race with ability' },
+      desc: { pt: 'Vincule uma habilidade de cura à raça Elfo.', en: 'Link a healing ability to the Elf race.' },
+      objective: {
+        pt: 'Apenas elfos podem usar /cura ou clique direito sem item para curar.',
+        en: 'Only elves can use /cura or right click with no item to heal.',
+      },
+      steps: [
+        { title: { pt: '1. Crie a habilidade', en: '1. Create the ability' }, text: { pt: 'Em Habilidades, pegue "Criar habilidade" com id cura e gatilho clique direito.', en: 'In Abilities, grab "Create ability" with id heal and right-click trigger.' } },
+        { title: { pt: '2. Atalho e cooldown', en: '2. Shortcut and cooldown' }, text: { pt: 'Defina atalho cura e cooldown 10 segundos.', en: 'Set shortcut heal and 10 second cooldown.' } },
+        { title: { pt: '3. Corpo', en: '3. Body' }, text: { pt: 'Coloque "Curar jogador" e uma mensagem dentro da habilidade.', en: 'Put "Heal player" and a message inside the ability.' } },
+        { title: { pt: '4. Vincule à raça', en: '4. Link to the race' }, text: { pt: 'Dentro da raça, encaixe "Habilidade da raça" com id cura.', en: 'Inside the race, snap a "Race ability" block with id heal.' } },
+      ],
+      tip: { pt: 'O campo raça na habilidade restringe quem pode ativá-la.', en: 'The race field on the ability restricts who can trigger it.' },
+      result: { pt: 'Somente a raça escolhada ativa a cura.', en: 'Only the chosen race triggers the heal.' },
+    },
+    {
+      id: 'abilities',
+      level: 'intermediate',
+      minutes: 6,
+      icon: '⌨️',
+      example: 'abilities',
+      title: { pt: 'Habilidades por atalho e clique sem item', en: 'Abilities by shortcut and no-item click' },
+      desc: { pt: 'Ative habilidades com /fogo e ao agachar, sem segurar nenhum item.', en: 'Trigger abilities with /fire and by sneaking, holding no item.' },
+      objective: {
+        pt: 'Criar duas habilidades: /fogo (comando) e velocidade ao agachar.',
+        en: 'Create two abilities: /fire (command) and speed on sneak.',
+      },
+      steps: [
+        { title: { pt: '1. Habilidade de comando', en: '1. Command ability' }, text: { pt: 'Crie uma habilidade com gatilho "usar atalho" e atalho fogo.', en: 'Create an ability with "use shortcut" trigger and shortcut fire.' } },
+        { title: { pt: '2. Ações', en: '2. Actions' }, text: { pt: 'Coloque título e som dentro dela.', en: 'Put a title and sound inside it.' } },
+        { title: { pt: '3. Agachar', en: '3. Sneak' }, text: { pt: 'Crie outra com gatilho "agachar" e ação "Aplicar efeito" SPEED.', en: 'Create another with "sneak" trigger and "Apply effect" SPEED.' } },
+        { title: { pt: '4. Sem item', en: '4. No item' }, text: { pt: 'Cliques no ar sem item também disparam habilidades de clique.', en: 'Clicks in the air with no item also trigger click abilities.' } },
+      ],
+      tip: { pt: 'O Bukkit não expõe teclas arbitrárias; use atalhos de comando, cliques, agachar e correr.', en: 'Bukkit does not expose arbitrary keys; use command shortcuts, clicks, sneak and sprint.' },
+      result: { pt: '/fogo e agachar ativam habilidades diferentes com cooldown próprio.', en: '/fire and sneaking trigger different abilities with their own cooldowns.' },
+    },
+    {
+      id: 'projectile',
+      level: 'intermediate',
+      minutes: 8,
+      icon: '☄️',
+      example: 'projectile',
+      title: { pt: 'Projétil com block display', en: 'Projectile with block display' },
+      desc: { pt: 'Crie um display personalizado e lance-o como projétil com dano.', en: 'Create a customized display and launch it as a damaging projectile.' },
+      objective: {
+        pt: 'O comando /atirar deve lançar uma bola de fogo que causa dano ao acertar.',
+        en: 'The /atirar command should launch a fireball that damages on hit.',
+      },
+      steps: [
+        { title: { pt: '1. Requisitos', en: '1. Requirements' }, text: { pt: 'Use Minecraft 1.20+ — block displays não existem em versões antigas.', en: 'Use Minecraft 1.20+ — block displays do not exist on older versions.' } },
+        { title: { pt: '2. Crie o projétil', en: '2. Create the projectile' }, text: { pt: 'Em Displays, pegue "Criar projétil" e configure velocidade, gravidade, duração e dano.', en: 'In Displays, grab "Create projectile" and set speed, gravity, lifetime and damage.' } },
+        { title: { pt: '3. Personalize', en: '3. Customize' }, text: { pt: 'O display é gerado automaticamente com material FIRE, brilho e escala pequena.', en: 'The display is generated automatically with FIRE material, glow and small scale.' } },
+        { title: { pt: '4. Ao acertar', en: '4. On hit' }, text: { pt: 'Coloque ações em "ao acertar", como aplicar efeito.', en: 'Put actions in "on hit", such as applying an effect.' } },
+        { title: { pt: '5. Lance', en: '5. Launch' }, text: { pt: 'Crie /atirar com a ação "Lançar projétil".', en: 'Create /atirar with the "Launch projectile" action.' } },
+      ],
+      tip: { pt: 'Projéteis são limitados a 400 ticks e desaparecem ao bater em bloco ou entidade.', en: 'Projectiles last up to 400 ticks and disappear on hitting a block or entity.' },
+      result: { pt: 'Uma bola de fogo brilhante voa na direção do olhar e aplica dano/efeito.', en: 'A glowing fireball flies in the look direction and applies damage/effect.' },
+    },
   ];
 
   const PREVIEWS = {
@@ -492,6 +577,26 @@
       { label: { pt: 'comando /power (op)', en: 'command /power (op)' }, colour: 'green' },
       { label: { pt: 'executar .mcfunction → say; give; playsound', en: 'run .mcfunction → say; give; playsound' }, colour: 'blue', indent: 18, connector: true },
       { label: { pt: 'comando /script → pedir no chat', en: 'command /script → ask in chat' }, colour: 'green' },
+    ],
+    race: [
+      { label: { pt: 'criar raça "Elfo"', en: 'create race "Elf"' }, colour: 'pink' },
+      { label: { pt: 'passivo → aplicar REGENERATION', en: 'passive → apply REGENERATION' }, colour: 'blue', indent: 18, connector: true },
+      { label: { pt: 'habilidade: cura', en: 'ability: heal' }, colour: 'pink', indent: 18 },
+    ],
+    raceability: [
+      { label: { pt: 'criar habilidade "Cura" · clique direito', en: 'create ability "Heal" · right click' }, colour: 'pink' },
+      { label: { pt: 'atalho /cura · cooldown 10s', en: 'shortcut /heal · cooldown 10s' }, colour: 'blue', indent: 18, connector: true },
+      { label: { pt: 'raça "Elfo" → habilidade cura', en: 'race "Elf" → heal ability' }, colour: 'pink' },
+    ],
+    abilities: [
+      { label: { pt: 'habilidade "Fogo" → atalho /fogo', en: 'ability "Fire" → shortcut /fire' }, colour: 'pink' },
+      { label: { pt: 'título + som', en: 'title + sound' }, colour: 'blue', indent: 18, connector: true },
+      { label: { pt: 'habilidade "Veloz" → agachar', en: 'ability "Swift" → sneak' }, colour: 'pink' },
+    ],
+    projectile: [
+      { label: { pt: 'criar projétil "bola_fogo"', en: 'create projectile "fireball"' }, colour: 'teal' },
+      { label: { pt: 'display FIRE · velocidade 1.2 · dano 6', en: 'FIRE display · speed 1.2 · damage 6' }, colour: 'blue', indent: 18, connector: true },
+      { label: { pt: 'comando /atirar → lançar projétil', en: 'command /shoot → launch projectile' }, colour: 'green' },
     ],
   };
 

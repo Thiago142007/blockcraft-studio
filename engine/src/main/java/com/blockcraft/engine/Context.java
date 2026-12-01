@@ -1,3 +1,12 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  org.bukkit.command.CommandSender
+ *  org.bukkit.entity.Player
+ *  org.bukkit.event.Event
+ *  org.bukkit.inventory.ItemStack
+ */
 package com.blockcraft.engine;
 
 import org.bukkit.command.CommandSender;
@@ -5,63 +14,64 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.inventory.ItemStack;
 
-/** Contexto de uma execução de script. */
 public final class Context {
-
     public Player player;
     public CommandSender sender;
     public String[] args = new String[0];
     public Event event;
     public ItemStack item;
     public String itemId = "";
-
+    public String raceId = "";
+    public String abilityId = "";
     private int operations = 0;
     private int depth = 0;
 
-    public Context(Player player, CommandSender sender, String[] args, Event event, ItemStack item) {
+    public Context(Player player, CommandSender commandSender, String[] stringArray, Event event, ItemStack itemStack) {
         this.player = player;
-        this.sender = sender;
-        this.args = args == null ? new String[0] : args;
+        this.sender = commandSender;
+        this.args = stringArray == null ? new String[]{} : stringArray;
         this.event = event;
-        this.item = item;
+        this.item = itemStack;
     }
 
-    public String arg(int index) {
-        return index >= 0 && index < args.length ? args[index] : "";
+    public String arg(int n) {
+        return n >= 0 && n < this.args.length ? this.args[n] : "";
     }
 
-    /** Substitui placeholders por valores do contexto. */
-    public String replace(String input) {
-        if (input == null) return "";
-        String out = input;
-        out = out.replace("$player", player != null ? player.getName() : "");
-        out = out.replace("$uuid", player != null ? player.getUniqueId().toString() : "");
-        out = out.replace("$world", player != null ? player.getWorld().getName() : "");
-        out = out.replace("$x", player != null ? String.valueOf(player.getLocation().getBlockX()) : "");
-        out = out.replace("$y", player != null ? String.valueOf(player.getLocation().getBlockY()) : "");
-        out = out.replace("$z", player != null ? String.valueOf(player.getLocation().getBlockZ()) : "");
-        out = out.replace("$item", itemId == null ? "" : itemId);
-        out = out.replace("$level", player != null ? String.valueOf(player.getLevel()) : "");
-        out = out.replace("$health", player != null ? String.valueOf((int) player.getHealth()) : "");
-        out = out.replace("$argc", String.valueOf(args.length));
-        for (int i = 0; i < args.length; i++) {
-            out = out.replace("$arg" + i, args[i]);
+    public String replace(String string) {
+        if (string == null) {
+            return "";
         }
-        return out;
+        String string2 = string;
+        string2 = string2.replace("$player", this.player != null ? this.player.getName() : "");
+        string2 = string2.replace("$uuid", this.player != null ? this.player.getUniqueId().toString() : "");
+        string2 = string2.replace("$world", this.player != null ? this.player.getWorld().getName() : "");
+        string2 = string2.replace("$x", this.player != null ? String.valueOf(this.player.getLocation().getBlockX()) : "");
+        string2 = string2.replace("$y", this.player != null ? String.valueOf(this.player.getLocation().getBlockY()) : "");
+        string2 = string2.replace("$z", this.player != null ? String.valueOf(this.player.getLocation().getBlockZ()) : "");
+        string2 = string2.replace("$item", this.itemId == null ? "" : this.itemId);
+        string2 = string2.replace("$level", this.player != null ? String.valueOf(this.player.getLevel()) : "");
+        string2 = string2.replace("$health", this.player != null ? String.valueOf((int)this.player.getHealth()) : "");
+        string2 = string2.replace("$argc", String.valueOf(this.args.length));
+        string2 = string2.replace("$race", this.raceId == null ? "" : this.raceId);
+        string2 = string2.replace("$ability", this.abilityId == null ? "" : this.abilityId);
+        for (int i = 0; i < this.args.length; ++i) {
+            string2 = string2.replace("$arg" + i, this.args[i]);
+        }
+        return string2;
     }
 
-    /** Limite de segurança contra loops acidentais. */
     public boolean consumeOperation() {
-        operations++;
-        return operations < 500;
+        ++this.operations;
+        return this.operations < 500;
     }
 
     public boolean enterDepth() {
-        depth++;
-        return depth < 12;
+        ++this.depth;
+        return this.depth < 12;
     }
 
     public void exitDepth() {
-        depth = Math.max(0, depth - 1);
+        this.depth = Math.max(0, this.depth - 1);
     }
 }

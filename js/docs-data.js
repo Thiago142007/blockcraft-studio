@@ -240,6 +240,38 @@
       },
     },
     {
+      id: 'races',
+      title: { pt: 'Raças e habilidades', en: 'Races and abilities' },
+      body: {
+        pt: `<p>Uma ração define identidade, efeitos passivos e habilidades permitidas. O jogador escolhe a raça no menu gerado por uma interface (GUI) ou com <code>/race</code>; a escolha fica salva no <strong>PersistentDataContainer</strong> e retorna no login.</p>
+        <h3>Criando</h3><p>Use <code>Criar raça</code> com id único, nome e ícone. Coloque ações em <code>passivo</code> para aplicar efeitos ao entrar. Encaixe <code>Habilidade da raça</code> com o id da habilidade para vinculá-la.</p>
+        <h3>Habilidades</h3><p><code>Criar habilidade</code> define o gatilho: clique esquerdo/direito <strong>sem item</strong>, agachar, correr, trocar de slot, atacar, matar, entrar ou usar um atalho <code>/comando</code>. Configure cooldown em segundos e custo em níveis de XP.</p>
+        <div class="doc-callout doc-warning"><strong>Limitação:</strong> a API do Bukkit não permite capturar teclas arbitrárias do cliente. Use atalhos de comando, cliques sem item, agachar e correr como "atalhos".</div>
+        <p>Placeholders adicionais: <code>$race</code> e <code>$ability</code>.</p>`,
+        en: `<p>A race defines identity, passive effects and allowed abilities. The player picks a race in a GUI or with <code>/race</code>; the choice is saved in the <strong>PersistentDataContainer</strong> and restored on login.</p>
+        <h3>Creating</h3><p>Use <code>Create race</code> with a unique id, name and icon. Put actions in <code>passive</code> to apply effects on join. Snap a <code>Race ability</code> block with the ability id to link it.</p>
+        <h3>Abilities</h3><p><code>Create ability</code> defines the trigger: left/right click <strong>with no item</strong>, sneak, sprint, hotbar change, attack, kill, join or a <code>/command</code> shortcut. Configure cooldown in seconds and cost in XP levels.</p>
+        <div class="doc-callout doc-warning"><strong>Limitation:</strong> the Bukkit API cannot capture arbitrary client keys. Use command shortcuts, no-item clicks, sneak and sprint as "shortcuts".</div>
+        <p>Extra placeholders: <code>$race</code> and <code>$ability</code>.</p>`,
+      },
+    },
+    {
+      id: 'displays',
+      title: { pt: 'Block displays e projéteis', en: 'Block displays and projectiles' },
+      body: {
+        pt: `<p>Disponível em <strong>Minecraft 1.20+</strong> (Paper/Spigot). Um block display é uma entidade que mostra um bloco com transformações, brilho e sombra personalizados.</p>
+        <h3>Criar e editar</h3><p><code>Criar block display</code> cria um display com id próprio em uma posição relativa ao jogador. <code>Personalizar</code> ajusta material, brilho, sombra e cor; <code>Mover / girar</code> aplica deslocamento e rotação com interpolação suave; <code>Remover</code> apaga o display.</p>
+        <h3>Projéteis</h3><p><code>Criar projétil</code> gera automaticamente um display e o lança com velocidade, gravidade, duração (ticks) e dano. A cada tick o motor move a entidade e verifica colisão com blocos e entidades. As ações em <code>ao acertar</code> são executadas no impacto.</p>
+        <div class="doc-callout doc-warning"><strong>Performance:</strong> use durações curtas e poucos projéteis. O motor limita a 400 ticks e remove a entidade ao acertar algo.</div>
+        <h3>Dica visual</h3><p>Use materiais como <code>FIRE</code>, <code>END_ROD</code> ou <code>SEA_LANTERN</code> com brilho alto para efeitos de magia.</p>`,
+        en: `<p>Available on <strong>Minecraft 1.20+</strong> (Paper/Spigot). A block display is an entity that shows a block with custom transforms, glow and shadows.</p>
+        <h3>Create and edit</h3><p><code>Create block display</code> spawns a display with its own id at a relative position. <code>Customize</code> adjusts material, glow, shadow and color; <code>Move / rotate</code> applies smooth interpolated movement; <code>Remove</code> deletes it.</p>
+        <h3>Projectiles</h3><p><code>Create projectile</code> automatically generates a display and launches it with speed, gravity, lifetime (ticks) and damage. Each tick the engine moves the entity and checks block/entity collisions. Actions in <code>on hit</code> run on impact.</p>
+        <div class="doc-callout doc-warning"><strong>Performance:</strong> keep lifetimes short and use few projectiles. The engine caps at 400 ticks and removes the entity on impact.</div>
+        <h3>Visual tip</h3><p>Use materials like <code>FIRE</code>, <code>END_ROD</code> or <code>SEA_LANTERN</code> with high brightness for magic effects.</p>`,
+      },
+    },
+    {
       id: 'troubleshooting',
       title: { pt: 'Solução de problemas', en: 'Troubleshooting' },
       body: {

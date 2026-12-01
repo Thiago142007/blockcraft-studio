@@ -29,13 +29,13 @@ Acesse `http://localhost:8000`. Também é possível abrir `index.html` diretame
 
 ## Recursos
 
-- **Editor de blocos colorido** com **54 blocos** em 11 categorias: comandos, eventos, itens, interfaces (GUI), ações, lógica, condições, dados, texto, números e mineração/encantamentos.
+- **Editor de blocos colorido** com **66 blocos** em 14 categorias: comandos, eventos, itens, interfaces (GUI), raças, habilidades, displays, ações, lógica, condições, dados, texto, números e mineração/encantamentos.
 - **Exportação de `.jar` executável**: o navegador empacota o motor + seu projeto em um plugin pronto para `plugins/`.
 - **Seleção da versão do Minecraft** antes de iniciar cada projeto (gravada no `api-version`).
 - **Todos os projetos salvos automaticamente** no navegador, sem precisar clicar em “Salvar”.
 - **Exportação/importação** de `.mcplugin.json` e salvamento local de projetos.
 - **Validação em tempo real** e preview do JSON gerado.
-- **10 tutoriais interativos**, cada um com botão para carregar o exemplo já montado no editor:
+- **14 tutoriais interativos**, cada um com botão para carregar o exemplo já montado no editor:
   - Seu primeiro comando `/ola`
   - Comando que dá um item
   - Item com habilidade (varinha que cura)
@@ -46,7 +46,10 @@ Acesse `http://localhost:8000`. Também é possível abrir `index.html` diretame
   - Funções `.mcfunction`
   - Encantamentos personalizados
   - Criar interfaces (GUI)
-- **Documentação** com 14 seções: instalação, exportação de JAR, blocos, eventos, itens, ações, lógica, GUI, encantamentos, placeholders, formato JSON, solução de problemas e FAQ.
+  - Criar raças e raças com habilidades
+  - Habilidades por atalho e clique sem item
+  - Projéteis com block display
+- **Documentação** com 16 seções: instalação, exportação de JAR, blocos, eventos, itens, ações, lógica, GUI, encantamentos, raças/habilidades, displays/projéteis, placeholders, formato JSON, solução de problemas e FAQ.
 - **Bilíngue**: português e inglês em toda a interface, tutoriais e documentação.
 
 ## Estrutura

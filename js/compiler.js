@@ -119,6 +119,12 @@
         return { type: 'world_equals', value: String(valueOf(block.getInputTargetBlock('VALUE'))) };
       case 'mc_cond_enchant':
         return { type: 'has_enchant', value: String(valueOf(block.getInputTargetBlock('VALUE'))) };
+      case 'mc_cond_race':
+        return { type: 'race_equals', value: String(valueOf(block.getInputTargetBlock('VALUE'))).trim().toLowerCase() };
+      case 'mc_cond_display':
+        return { type: 'display_exists', value: String(valueOf(block.getInputTargetBlock('VALUE'))).trim() };
+      case 'mc_trigger_test':
+        return { type: 'ability_ready' };
       case 'logic_boolean':
         return Boolean(valueOf(block));
       default:
@@ -249,6 +255,43 @@
         return { op: 'open_gui', gui: String(valueOf(block.getInputTargetBlock('GUI'))) };
       case 'mc_gui_give':
         return { op: 'give_gui_item' };
+      case 'mc_set_race':
+        return { op: 'set_race', race: field(block, 'RACE', '').trim().toLowerCase() };
+      case 'mc_cooldown':
+        return { op: 'cooldown', seconds: Math.max(0, Number(field(block, 'SECONDS', '10')) || 0) };
+      case 'mc_display_create':
+        return {
+          op: 'display_create',
+          display: field(block, 'DISPLAY', ''),
+          x: Number(field(block, 'X', '0')) || 0,
+          y: Number(field(block, 'Y', '1')) || 1,
+          z: Number(field(block, 'Z', '2')) || 2,
+        };
+      case 'mc_display_style':
+        return {
+          op: 'display_style',
+          display: field(block, 'DISPLAY', ''),
+          style: {
+            material: field(block, 'MATERIAL', 'STONE'),
+            blockLight: Math.max(0, Math.min(15, Number(field(block, 'BRIGHTNESS', '15')) || 15)),
+            skyLight: Math.max(0, Math.min(15, Number(field(block, 'BRIGHTNESS', '15')) || 15)),
+            shadow: Math.max(0, Math.min(1, Number(field(block, 'SHADOW', '0.5')) || 0)),
+            glowColor: field(block, 'COLOR', '255,0,0'),
+          },
+        };
+      case 'mc_display_move':
+        return {
+          op: 'display_move',
+          display: field(block, 'DISPLAY', ''),
+          x: Number(field(block, 'X', '0')) || 0,
+          y: Number(field(block, 'Y', '0')) || 0,
+          z: Number(field(block, 'Z', '0')) || 0,
+          degrees: Number(field(block, 'DEGREES', '45')) || 0,
+        };
+      case 'mc_display_remove':
+        return { op: 'display_remove', display: field(block, 'DISPLAY', '') };
+      case 'mc_launch_projectile':
+        return { op: 'launch_projectile', projectile: field(block, 'PROJECTILE', '') };
       case 'mc_if':
         return {
           op: 'if',
@@ -314,10 +357,18 @@
     const items = [];
     const enchantments = [];
     const guis = [];
+    const races = [];
+    const abilities = [];
+    const displays = [];
+    const projectiles = [];
     const commandNames = Object.create(null);
     const itemIds = Object.create(null);
     const enchantIds = Object.create(null);
     const guiIds = Object.create(null);
+    const raceIds = Object.create(null);
+    const abilityIds = Object.create(null);
+    const displayIds = Object.create(null);
+    const projectileIds = Object.create(null);
 
     const topBlocks = workspace.getTopBlocks(true);
     topBlocks.forEach(function (block) {
@@ -418,6 +469,75 @@
         case 'mc_gui_slot':
           warnings.push('Bloco de slot solto: coloque-o dentro de um bloco "Criar interface".');
           break;
+        case 'mc_race': {
+          const id = field(block, 'ID', '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          if (!id) { warnings.push('Raça sem id válido.'); return; }
+          if (raceIds[id]) { warnings.push('Id de raça duplicado: ' + id); return; }
+          raceIds[id] = true;
+          const abilityRefs = [];
+          let ref = block.getInputTargetBlock('ABILITIES');
+          let guard = 0;
+          while (ref && guard++ < 100) {
+            if (ref.type === 'mc_race_ability') {
+              abilityRefs.push(field(ref, 'ABILITY', '').trim().toLowerCase());
+            }
+            ref = ref.getNextBlock();
+          }
+          races.push({
+            id: id,
+            name: field(block, 'NAME', id),
+            icon: field(block, 'ICON', 'EMERALD'),
+            abilities: abilityRefs.filter(Boolean),
+            passive: statementsFrom(block, 'PASSIVE', warnings),
+          });
+          break;
+        }
+        case 'mc_race_ability':
+          warnings.push('Bloco de habilidade de raça solto: coloque-o dentro de "Criar raça".');
+          break;
+        case 'mc_ability': {
+          const id = field(block, 'ID', '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          if (!id) { warnings.push('Habilidade sem id válido.'); return; }
+          if (abilityIds[id]) { warnings.push('Id de habilidade duplicado: ' + id); return; }
+          abilityIds[id] = true;
+          abilities.push({
+            id: id,
+            name: field(block, 'NAME', id),
+            trigger: field(block, 'TRIGGER', 'right_click'),
+            shortcut: field(block, 'SHORTCUT', '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, ''),
+            cooldown: Math.max(0, Number(field(block, 'COOLDOWN', '5')) || 0),
+            cost: Math.max(0, Number(field(block, 'COST', '0')) || 0),
+            race: field(block, 'RACE', '').trim().toLowerCase(),
+            body: statementsFrom(block, 'DO', warnings),
+          });
+          break;
+        }
+        case 'mc_projectile': {
+          const id = field(block, 'ID', '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          if (!id) { warnings.push('Projétil sem id válido.'); return; }
+          if (projectileIds[id]) { warnings.push('Id de projétil duplicado: ' + id); return; }
+          projectileIds[id] = true;
+          projectiles.push({
+            id: id,
+            display: field(block, 'DISPLAY', '').trim().toLowerCase() || id,
+            speed: Number(field(block, 'SPEED', '1.2')) || 1.2,
+            gravity: Number(field(block, 'GRAVITY', '-0.02')) || -0.02,
+            lifetime: Math.max(1, Math.min(400, Number(field(block, 'LIFETIME', '100')) || 100)),
+            damage: Math.max(0, Math.min(100, Number(field(block, 'DAMAGE', '6')) || 6)),
+            onHit: statementsFrom(block, 'ONHIT', warnings),
+          });
+          displays.push({
+            id: field(block, 'DISPLAY', '').trim().toLowerCase() || id,
+            material: 'FIRE',
+            scale: [0.3, 0.3, 0.3],
+            glow: true,
+            glowColor: '255,120,0',
+            viewRange: 1,
+            shadow: 0.5,
+            interpolation: 2,
+          });
+          break;
+        }
         case 'mc_item_ability':
           warnings.push('Bloco de habilidade solto: coloque-o dentro de um bloco "Criar item".');
           break;
@@ -442,6 +562,10 @@
       items: items,
       enchantments: enchantments,
       guis: guis,
+      races: races,
+      abilities: abilities,
+      displays: displays,
+      projectiles: projectiles,
     };
 
     return { ast: ast, warnings: warnings, count: topBlocks.length };

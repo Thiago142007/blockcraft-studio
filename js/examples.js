@@ -259,6 +259,75 @@
       into(ask, 'DO', chat);
       return 2;
     },
+
+    /* ---------- RPG: raças, habilidades e displays ---------- */
+    race: function (ws) {
+      const race = make(ws, 'mc_race', {
+        NAME: 'Elfo', ID: 'elfo', ICON: 'EMERALD',
+      }, 60, 60);
+      const passive = make(ws, 'mc_effect', { POTION: 'REGENERATION', DURATION: 10, AMPLIFIER: 0 });
+      into(race, 'PASSIVE', passive);
+      const ref = make(ws, 'mc_race_ability', { ABILITY: 'cura' });
+      into(race, 'ABILITIES', ref);
+      return 1;
+    },
+
+    raceability: function (ws) {
+      const ability = make(ws, 'mc_ability', {
+        NAME: 'Cura', ID: 'cura', TRIGGER: 'right_click',
+        SHORTCUT: 'cura', COOLDOWN: 10, COST: 0,
+      }, 60, 60);
+      const heal = make(ws, 'mc_heal');
+      const msg = make(ws, 'mc_say', { TARGET: 'player' });
+      into(msg, 'TEXT', text(ws, '§a$Cura ativada por $player!'));
+      chain(heal, msg);
+      into(ability, 'DO', heal);
+
+      const race = make(ws, 'mc_race', { NAME: 'Elfo', ID: 'elfo', ICON: 'EMERALD' }, 60, 340);
+      const passive = make(ws, 'mc_effect', { POTION: 'REGENERATION', DURATION: 10, AMPLIFIER: 0 });
+      into(race, 'PASSIVE', passive);
+      const ref = make(ws, 'mc_race_ability', { ABILITY: 'cura' });
+      into(race, 'ABILITIES', ref);
+      return 2;
+    },
+
+    abilities: function (ws) {
+      const fire = make(ws, 'mc_ability', {
+        NAME: 'Bola de Fogo', ID: 'fogo', TRIGGER: 'command',
+        SHORTCUT: 'fogo', COOLDOWN: 8, COST: 1,
+      }, 60, 60);
+      const title = make(ws, 'mc_title', { STAY: 2 });
+      into(title, 'TITLE', text(ws, '§cFOGO!'));
+      into(title, 'SUBTITLE', text(ws, 'Habilidade ativada'));
+      const sound = make(ws, 'mc_sound', { SOUND: 'ENTITY_BLAZE_SHOOT', VOLUME: 1, PITCH: 1 });
+      chain(title, sound);
+      into(fire, 'DO', title);
+
+      const speed = make(ws, 'mc_ability', {
+        NAME: 'Velocidade', ID: 'veloz', TRIGGER: 'sneak',
+        SHORTCUT: '', COOLDOWN: 15, COST: 0,
+      }, 60, 340);
+      const effect = make(ws, 'mc_effect', { POTION: 'SPEED', DURATION: 10, AMPLIFIER: 1 });
+      into(speed, 'DO', effect);
+      return 2;
+    },
+
+    projectile: function (ws) {
+      const projectile = make(ws, 'mc_projectile', {
+        ID: 'bola_fogo', DISPLAY: 'bola_fogo', SPEED: 1.2,
+        GRAVITY: -0.02, LIFETIME: 100, DAMAGE: 6,
+      }, 60, 60);
+      const effect = make(ws, 'mc_effect', { POTION: 'FIRE_RESISTANCE', DURATION: 2, AMPLIFIER: 0 });
+      into(projectile, 'ONHIT', effect);
+
+      const cmd = make(ws, 'mc_command', { NAME: 'atirar', PERM: '' }, 60, 360);
+      const launch = make(ws, 'mc_launch_projectile', { PROJECTILE: 'bola_fogo' });
+      const say = make(ws, 'mc_say', { TARGET: 'player' });
+      into(say, 'TEXT', text(ws, '§cVocê lançou uma bola de fogo!'));
+      chain(launch, say);
+      into(cmd, 'DO', launch);
+      return 2;
+    },
   };
 
   function build(id, workspace) {

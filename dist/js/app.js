@@ -507,6 +507,10 @@
       if (id === 'welcome') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Welcome' : 'Boas-vindas';
       if (id === 'moderation') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Chat Moderation' : 'Moderação do Chat';
       if (id === 'vip') $('#projectName').value = 'VIP Kit';
+      if (id === 'race') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Race System' : 'Sistema de Raças';
+      if (id === 'raceability') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Race with Ability' : 'Raça com Habilidade';
+      if (id === 'abilities') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Abilities and Shortcuts' : 'Habilidades e Atalhos';
+      if (id === 'projectile') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Display Projectiles' : 'Projéteis com Display';
       if (id === 'tree') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Tree Enchant' : 'Encanto da Árvore';
       if (id === 'vein') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Vein Miner' : 'Minerador de Veios';
       if (id === 'radius') $('#projectName').value = window.I18N.getLang() === 'en' ? '3x3 Hammer' : 'Martelo 3x3';
