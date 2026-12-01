@@ -6,6 +6,29 @@
   const $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
   const t = function (key, vars) { return window.I18N.t(key, vars); };
 
+  const ICON_PATHS = {
+    chat: '<path d="M5 5h14v10H9l-4 4z"/>',
+    gift: '<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 13h16M12 9v11M8.5 9a2.5 2.5 0 1 1 2.5-2.5M15.5 9a2.5 2.5 0 1 0-2.5-2.5"/>',
+    wand: '<path d="m5 19 9-9M14 6l4 4M17 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 20v-2a6 6 0 0 0-3-5"/>',
+    shield: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+    gem: '<path d="m12 3 8 6-8 12-8-12z"/><path d="M4 9h16M12 3v18"/>',
+    axe: '<path d="M14 3 5 20M10 7c4-4 9-4 11-1-3-1-6 0-8 2"/>',
+    pick: '<path d="M6 20 16 7M4 7c5-5 13-4 17 0-5-2-10-1-14 2"/>',
+    grid: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M9 4v16M14 4v16M4 9h16M4 14h16"/>',
+    file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  };
+  const TUTORIAL_ICONS = {
+    hello: 'chat', kit: 'gift', wand: 'wand', welcome: 'users', moderation: 'shield',
+    vip: 'gem', tree: 'axe', vein: 'pick', radius: 'grid', functions: 'file',
+  };
+  function uiIcon(name) {
+    return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (ICON_PATHS[name] || ICON_PATHS.chat) + '</svg>';
+  }
+
   const state = {
     workspace: null,
     lastAst: null,
@@ -22,6 +45,18 @@
 
   const STORAGE_PROJECTS = 'blockcraft.projects';
   const STORAGE_CURRENT = 'blockcraft.current';
+
+  const SPRITE_TRASH = '<svg class="icon-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<g fill="#25292d"><path d="M6 3h1v1H6z M9 3h1v1H9z M3 4h10v1H3z M2 5h12v1H2z M3 7h10v1H3z M3 13h10v1H3z"/></g>' +
+    '<g fill="#585f65"><path d="M3 6h10v1H3z M12 8h1v5h-1z M6 8h1v4H6z M9 8h1v4H9z M4 12h8v1H4z"/></g>' +
+    '<g fill="#8b949b"><path d="M4 8h8v4H4z"/></g>' +
+    '<g fill="#c5ccd2"><path d="M7 2h2v1H7z M3 5h10v1H3z M3 8h1v5H3z"/></g>' +
+    '<g fill="#e9eef2"><path d="M4 5h2v1H4z"/></g></svg>';
+
+  const SPRITE_CLOSE = '<svg class="icon-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<g fill="#25292d"><path d="M3 3h3v1H3z M10 3h3v1h-3z M4 4h3v1H4z M9 4h3v1H9z M4 5h3v1H4z M9 5h3v1H9z M5 6h4v1H5z M6 7h4v1H6z M6 8h4v1H6z M5 9h4v1H5z M4 10h3v1H4z M9 10h3v1H9z M4 11h3v1H4z M9 11h3v1H9z M3 12h3v1H3z M10 12h3v1h-3z"/></g>' +
+    '<g fill="#d85353"><path d="M4 4h2v1H4z M10 4h2v1h-2z M5 5h2v1H5z M9 5h2v1H9z M6 6h2v1H6z M8 6h2v1H8z M7 7h2v1H7z M6 9h2v1H6z M8 9h2v1H8z M5 10h2v1H5z M9 10h2v1H9z M4 11h2v1H4z M10 11h2v1h-2z"/></g>' +
+    '<g fill="#ff9b9b"><path d="M4 4h1v1H4z M10 4h1v1h-1z M5 5h1v1H5z M9 5h1v1H9z M6 6h1v1H6z M8 6h1v1H8z"/></g></svg>';
 
   /* ------------------------------------------------------------------ */
   /* Utilitários                                                         */
@@ -124,6 +159,45 @@
     state.compileTimer = setTimeout(refresh, 120);
   }
 
+  function guiGridHtml(gui) {
+    if (!gui) return '';
+    const slots = Math.max(9, Math.min(54, Math.round(Number(gui.slots) || 27)));
+    const bySlot = Object.create(null);
+    (gui.items || []).forEach(function (item) {
+      const index = Math.max(0, Math.min(slots - 1, Number(item.slot) || 0));
+      bySlot[index] = item;
+    });
+    const title = String(gui.title || '').replace(/&/g, '§').replace(/§./g, '');
+    let html = '<div class="gui-window"><div class="gui-title">' + escapeHtml(title) + '</div><div class="gui-grid">';
+    for (let i = 0; i < slots; i++) {
+      const item = bySlot[i];
+      if (!item) { html += '<div class="gui-slot empty"></div>'; continue; }
+      const label = String(item.item || '').replace(/&/g, '§').replace(/§./g, '');
+      const badge = item.pickup === true ? ''
+        : '<span class="gui-lock" title="' + t('editor.guiLocked') + '">•</span>';
+      let action = '';
+      if (item.onClick === 'give') action = '<span class="gui-action" title="' + t('editor.guiGive') + '">+</span>';
+      else if (item.onClick === 'open_gui') action = '<span class="gui-action" title="' + t('editor.guiOpen') + '">&gt;</span>';
+      else if (item.onClick === 'run') action = '<span class="gui-action" title="' + t('editor.guiRun') + '">*</span>';
+      else if (item.onClick === 'close') action = '<span class="gui-action" title="' + t('editor.guiClose') + '">x</span>';
+      html += '<div class="gui-slot" title="' + escapeHtml(label) + '">' +
+        '<div class="gui-item">' + escapeHtml(label.slice(0, 14)) + '</div>' + badge + action + '</div>';
+    }
+    return html + '</div></div>';
+  }
+
+  function renderGuiPreview(ast) {
+    const card = $('#guiPreviewCard');
+    if (!card) return;
+    const guis = (ast && ast.guis) || [];
+    card.hidden = guis.length === 0;
+    if (!guis.length) return;
+    $('#guiPreview').innerHTML = guis.map(function (gui) {
+      return '<div class="gui-preview-block"><p class="gui-preview-id">' + escapeHtml(gui.id) + '</p>' +
+        guiGridHtml(gui) + '</div>';
+    }).join('');
+  }
+
   function refresh() {
     if (!state.workspace) return;
     const result = window.BlockCraftCompiler.compile(state.workspace, getMeta());
@@ -134,6 +208,7 @@
     delete display.workspace;
     $('#jsonPreview').textContent = JSON.stringify(display, null, 2);
     $('#blocksCount').textContent = String(result.count);
+    renderGuiPreview(result.ast);
 
     const statusText = $('#statusText');
     const errors = $('#statusErrors');
@@ -296,13 +371,13 @@
           '<small>' + escapeHtml(p.updatedAt || '') + ' · v' + escapeHtml(p.version || '1.0.0') +
           ' · MC ' + escapeHtml(p.gameVersion || '1.20.1') + '</small></div>' +
           '<button class="btn btn-sm btn-primary" data-open-project="' + p.id + '">' + t('editor.openProject') + '</button>' +
-          '<button class="btn btn-sm danger" data-delete-project="' + p.id + '">🗑</button>' +
+          '<button class="btn btn-sm icon-btn danger" data-delete-project="' + p.id + '" aria-label="' + t('editor.confirmDelete') + '">' + SPRITE_TRASH + '</button>' +
           '</div>';
       }).join('');
     }
     openModal(
       '<div class="modal-head"><div><h2>' + t('editor.projects') + '</h2><p>' + t('editor.subtitle') + '</p></div>' +
-      '<button class="modal-close" aria-label="' + t('common.close') + '">✕</button></div>' +
+      '<button class="modal-close" aria-label="' + t('common.close') + '">' + SPRITE_CLOSE + '</button></div>' +
       '<div class="modal-body">' + body + '</div>'
     );
     $$('[data-open-project]').forEach(function (btn) {
@@ -338,10 +413,10 @@
     }).join('');
     openModal(
       '<div class="modal-head"><div><h2>' + t('version.title') + '</h2><p>' + t('version.subtitle') + '</p></div>' +
-      '<button class="modal-close" aria-label="' + t('common.close') + '">✕</button></div>' +
+      '<button class="modal-close" aria-label="' + t('common.close') + '">' + SPRITE_CLOSE + '</button></div>' +
       '<div class="modal-body"><div class="modal-section"><h3>' + t('version.label') + '</h3>' +
       '<select id="versionSelect" class="docs-search" style="width:100%">' + options + '</select></div>' +
-      '<div class="tip-box">ℹ️ ' + t('version.note') + '</div></div>' +
+      '<div class="tip-box">' + t('version.note') + '</div></div>' +
       '<div class="modal-foot"><button class="btn btn-primary" data-version-start>' + t('version.confirm') + '</button></div>'
     );
     document.querySelector('[data-version-start]').addEventListener('click', function () {
@@ -371,11 +446,11 @@
     grid.innerHTML = list.map(function (item) {
       const levelLabel = item.level === 'beginner' ? t('tut.beginner') : t('tut.intermediate');
       return '<article class="tutorial-card" data-tutorial="' + item.id + '" tabindex="0" role="button">' +
-        '<div class="tut-top"><span class="tut-icon">' + item.icon + '</span>' +
+        '<div class="tut-top"><span class="tut-icon">' + uiIcon(TUTORIAL_ICONS[item.id]) + '</span>' +
         '<span class="tut-level ' + item.level + '">' + levelLabel + '</span></div>' +
         '<h3>' + escapeHtml(langValue(item.title)) + '</h3>' +
         '<p>' + escapeHtml(langValue(item.desc)) + '</p>' +
-        '<div class="tut-meta"><span>⏱ ' + item.minutes + ' ' + t('tut.time') + '</span><span>' + item.steps.length + ' ' + t('tut.steps').toLowerCase() + '</span></div>' +
+        '<div class="tut-meta"><span>' + uiIcon('clock') + item.minutes + ' ' + t('tut.time') + '</span><span>' + item.steps.length + ' ' + t('tut.steps').toLowerCase() + '</span></div>' +
         '<span class="tut-cta">' + t('tut.open') + ' →</span>' +
         '</article>';
     }).join('');
@@ -396,15 +471,22 @@
     const steps = item.steps.map(function (s) {
       return '<li><strong>' + escapeHtml(langValue(s.title)) + '</strong><span>' + escapeHtml(langValue(s.text)) + '</span></li>';
     }).join('');
+    const preview = (item.preview || []).map(function (b) {
+      return (b.connector ? '<div class="tut-block-connector" style="margin-left:' + (b.indent || 0) + 'px"></div>' : '') +
+        '<div class="tut-block preview-' + (b.colour || 'blue') + '" style="margin-left:' + (b.indent || 0) + 'px">' +
+        escapeHtml(langValue(b.label)) + '</div>';
+    }).join('');
     openModal(
       '<div class="modal-head"><div><h2>' + escapeHtml(langValue(item.title)) + '</h2>' +
       '<p>' + escapeHtml(langValue(item.desc)) + '</p></div>' +
-      '<button class="modal-close" aria-label="' + t('common.close') + '">✕</button></div>' +
+      '<button class="modal-close" aria-label="' + t('common.close') + '">' + SPRITE_CLOSE + '</button></div>' +
       '<div class="modal-body">' +
       '<div class="modal-section"><h3>' + t('tut.objective') + '</h3><div class="objective-box">' + escapeHtml(langValue(item.objective)) + '</div></div>' +
+      (preview ? '<div class="modal-section"><h3>' + t('tut.preview') + '</h3><p class="preview-hint">' + t('tut.previewHint') + '</p><div class="tut-preview">' + preview + '</div></div>' : '') +
+      (item.guiPreview ? '<div class="modal-section"><h3>' + t('tut.guiPreview') + '</h3>' + guiGridHtml(item.guiPreview) + '</div>' : '') +
       '<div class="modal-section"><h3>' + t('tut.steps') + '</h3><ol class="step-list">' + steps + '</ol></div>' +
-      '<div class="modal-section"><h3>' + t('tut.tip') + '</h3><div class="tip-box">💡 ' + escapeHtml(langValue(item.tip)) + '</div></div>' +
-      '<div class="modal-section"><h3>' + t('tut.result') + '</h3><div class="result-box">✅ ' + escapeHtml(langValue(item.result)) + '</div></div>' +
+      '<div class="modal-section"><h3>' + t('tut.tip') + '</h3><div class="tip-box">' + escapeHtml(langValue(item.tip)) + '</div></div>' +
+      '<div class="modal-section"><h3>' + t('tut.result') + '</h3><div class="result-box">' + escapeHtml(langValue(item.result)) + '</div></div>' +
       '</div>' +
       '<div class="modal-foot"><button class="btn" data-modal-close>' + t('common.close') + '</button>' +
       '<button class="btn btn-primary" data-load-example="' + item.example + '">' + t('tut.open') + '</button></div>'
@@ -420,14 +502,19 @@
     try {
       window.BlockCraftExamples.build(id, state.workspace);
       if (id === 'hello') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Hello Plugin' : 'Meu Primeiro Plugin';
-      if (id === 'kit') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Starter Kit' : 'Kit Inicial';
+      if (id === 'kit') $('#projectName').value = window.I18N.getLang() === 'en' ? 'GUI Kit System' : 'Sistema de Kits';
       if (id === 'wand') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Magic Wand' : 'Varinha Mágica';
       if (id === 'welcome') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Welcome' : 'Boas-vindas';
       if (id === 'moderation') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Chat Moderation' : 'Moderação do Chat';
       if (id === 'vip') $('#projectName').value = 'VIP Kit';
+      if (id === 'tree') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Tree Enchant' : 'Encanto da Árvore';
+      if (id === 'vein') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Vein Miner' : 'Minerador de Veios';
+      if (id === 'radius') $('#projectName').value = window.I18N.getLang() === 'en' ? '3x3 Hammer' : 'Martelo 3x3';
+      if (id === 'functions') $('#projectName').value = window.I18N.getLang() === 'en' ? 'McFunction Demo' : 'Demo .mcfunction';
       closeModal();
       state.versionGateShown = true;
-      location.hash = '#editor';
+      setView('#editor');
+      if (location.hash !== '#editor') location.hash = '#editor';
       refresh();
       toast(t('editor.loadExample'));
     } catch (e) {
@@ -454,6 +541,7 @@
     $$('[data-doc]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.currentDoc = btn.getAttribute('data-doc');
+        $$('[data-doc]').forEach(function (b) { b.classList.toggle('active', b === btn); });
         renderDocContent();
         renderDocsNav();
       });
@@ -492,6 +580,10 @@
       btn.addEventListener('click', function () {
         window.I18N.setLang(btn.getAttribute('data-lang-btn'));
       });
+    });
+
+    $$('[data-nav]').forEach(function (a) {
+      a.addEventListener('click', function () { setView(a.getAttribute('href')); });
     });
 
     $('#navToggle').addEventListener('click', function () {

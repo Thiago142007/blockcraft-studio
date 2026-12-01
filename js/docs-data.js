@@ -273,6 +273,42 @@
         <h3>Can I create recipes, menus or scoreboards?</h3><p>Not in this version. Those are planned for future releases.</p>`,
       },
     },
+    {
+      id: 'enchants',
+      title: { pt: 'Encantos, habilidades e .mcfunction', en: 'Enchants, abilities and .mcfunction' },
+      body: {
+        pt: `<h3>Encantamentos personalizados</h3><p>Na categoria <strong>Encantos</strong>, use <strong>Criar encantamento</strong> para dar um id, um nome e habilidades. O campo <em>aplicar em</em> aceita <strong>item específico</strong> (id do item ou material) ou <strong>qualquer item</strong>. Alvos como <code>AXE</code>, <code>PICKAXE</code>, <code>SHOVEL</code>, <code>HOE</code> e <code>SWORD</code> valem para qualquer ferramenta desse tipo; deixe vazio para valer para tudo.</p>
+        <p>Para colocar o encanto em um item criado, preencha o campo <strong>encantos</strong> do bloco <strong>Criar item</strong> com <code>id:nível</code> (ex.: <code>lenha_infinita:1</code>). Para dar o encanto em qualquer item na mão, use a ação <strong>Aplicar encanto personalizado</strong>.</p>
+        <h3>Habilidades em uma ação</h3><p>Cada habilidade (clique direito, clique esquerdo ou ao quebrar bloco) carrega uma sequência de blocos de ação. Você pode encadear quantos quiser: uma única habilidade executa a série inteira. A condição <strong>item na mão tem o encanto</strong> permite criar comportamentos diferentes conforme o encanto equipado.</p>
+        <h3>Mineração em área</h3><ul><li><strong>Quebrar árvore inteira</strong>: percorre troncos conectados e folhas próximas até o limite.</li><li><strong>Quebrar veio inteiro</strong>: percorre blocos do mesmo tipo conectados ao bloco quebrado.</li><li><strong>Quebrar área</strong>: raio 1 gera 3x3, raio 2 gera 5x5 (limite padrão 9).</li></ul>
+        <p>Todos têm limite de blocos para proteger o servidor e funcionam dentro de uma habilidade <strong>ao quebrar bloco</strong> (de item ou de encanto). Os drops são entregues normalmente.</p>
+        <h3>.mcfunction</h3><p>A ação <strong>Executar .mcfunction</strong> roda várias linhas de comando em sequência. Separe os comandos com <code>;</code> ou quebras de linha, use <code>#</code> para comentários e placeholders como <code>$player</code> e <code>$arg0</code>. Com a origem <strong>pedir no chat</strong>, o jogador digita o texto do script no chat depois de executar o comando.</p>
+        <div class="doc-callout doc-warning"><strong>Segurança:</strong>Cada linha é executada como console. Use permissões no comando que dispara o script para limitar quem pode usá-lo.</div>`,
+        en: `<h3>Custom enchantments</h3><p>In the <strong>Enchantments</strong> category, use <strong>Create enchantment</strong> to set an id, a name and abilities. The <em>apply to</em> field accepts a <strong>specific item</strong> (item id or material) or <strong>any item</strong>. Targets such as <code>AXE</code>, <code>PICKAXE</code>, <code>SHOVEL</code>, <code>HOE</code> and <code>SWORD</code> match any tool of that type; leave it empty to match everything.</p>
+        <p>To put the enchant on a created item, fill the <strong>enchants</strong> field of <strong>Create item</strong> with <code>id:level</code> (e.g. <code>lenha_infinita:1</code>). To enchant any held item, use the <strong>Apply custom enchantment</strong> action.</p>
+        <h3>Abilities with an action list</h3><p>Each ability (right click, left click or when breaking a block) carries a sequence of action blocks. You can chain as many as you want: one ability runs the whole series. The <strong>held item has enchantment</strong> condition lets you branch based on the equipped enchant.</p>
+        <h3>Area mining</h3><ul><li><strong>Break whole tree</strong>: walks connected logs and nearby leaves up to the limit.</li><li><strong>Break whole vein</strong>: walks connected blocks of the same type.</li><li><strong>Break area</strong>: radius 1 creates 3x3, radius 2 creates 5x5 (default limit 9).</li></ul>
+        <p>All have a block limit to protect the server and work inside a <strong>when breaking a block</strong> ability (item or enchant). Drops are delivered normally.</p>
+        <h3>.mcfunction</h3><p>The <strong>Run .mcfunction</strong> action executes several command lines in sequence. Separate commands with <code>;</code> or line breaks, use <code>#</code> for comments and placeholders such as <code>$player</code> and <code>$arg0</code>. With the <strong>ask in chat</strong> source, the player types the script text in chat after running the command.</p>
+        <div class="doc-callout doc-warning"><strong>Security:</strong> every line runs as console. Add a permission to the command that triggers the script to limit who can use it.</div>`,
+      },
+    },
+    {
+      id: 'gui',
+      title: { pt: 'Interfaces (GUI)', en: 'Interfaces (GUI)' },
+      body: {
+        pt: `<h3>Criando uma interface</h3><p>Na categoria <strong>Interfaces</strong>, use <strong>Criar interface</strong> para definir id, título e quantidade de slots (9 a 54, múltiplos de 9). A prévia no painel lateral mostra exatamente como a janela aparecerá no jogo, com os itens nos seus slots.</p>
+        <p>Dentro da interface, encaixe blocos <strong>Item na interface</strong>. Cada bloco define o slot, o item (id de um item criado ou um material do Minecraft), a quantidade, se o jogador pode pegar e o que acontece ao clicar:</p>
+        <ul><li><strong>nada</strong>: sem ação (com "pode pegar = não", o slot fica protegido).</li><li><strong>dar cópia do item</strong>: entrega uma cópia e mantém o item na janela — ideal para kits infinitos.</li><li><strong>abrir interface</strong>: abre outra janela pelo id.</li><li><strong>executar ações</strong>: roda a sequência de blocos encaixados no slot.</li><li><strong>fechar</strong>: fecha a janela.</li></ul>
+        <h3>Abrindo a interface</h3><p>Use a ação <strong>Abrir interface</strong> dentro de um comando (ou de qualquer outra habilidade) com o id da janela. A ação <strong>Dar o item clicado</strong> também pode ser usada dentro das ações de um slot.</p>
+        <div class="doc-callout"><strong>Dica:</strong> o tutorial de kits monta uma janela completa com itens protegidos, duplicação e botão de fechar. Use-o como ponto de partida.</div>`,
+        en: `<h3>Creating an interface</h3><p>In the <strong>Interfaces</strong> category, use <strong>Create interface</strong> to set an id, a title and the slot count (9 to 54, multiples of 9). The side-panel preview shows exactly how the window will look in game, with the items in their slots.</p>
+        <p>Inside the interface, snap <strong>Item in interface</strong> blocks. Each block sets the slot, the item (a created item id or a Minecraft material), the amount, whether the player can take it and what happens on click:</p>
+        <ul><li><strong>nothing</strong>: no action (with "can take = no", the slot is protected).</li><li><strong>give a copy</strong>: hands out a copy and keeps the item in the window — perfect for infinite kits.</li><li><strong>open interface</strong>: opens another window by id.</li><li><strong>run actions</strong>: runs the block sequence snapped into the slot.</li><li><strong>close</strong>: closes the window.</li></ul>
+        <h3>Opening the interface</h3><p>Use the <strong>Open interface</strong> action inside a command (or any ability) with the window id. The <strong>Give the clicked item</strong> action can also be used inside a slot's action list.</p>
+        <div class="doc-callout"><strong>Tip:</strong> the kits tutorial builds a complete window with protected items, duplication and a close button. Use it as a starting point.</div>`,
+      },
+    },
   ];
 
   global.BlockCraftDocs = SECTIONS;

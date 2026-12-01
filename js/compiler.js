@@ -13,6 +13,20 @@
     }
   }
 
+  function clampLimit(value) {
+    return Math.max(1, Math.min(512, Number(value) || 64));
+  }
+
+  function parseEnchants(text) {
+    return String(text || '').split(/[,;]/).map(function (part) {
+      const pieces = part.trim().split(/[:=]/);
+      const id = (pieces[0] || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      if (!id) return null;
+      const level = Math.max(1, Math.min(10, Number(pieces[1]) || 1));
+      return { id: id, level: level };
+    }).filter(Boolean);
+  }
+
   /* ---------- Valores (reporters) ---------- */
   function valueOf(block) {
     if (!block) return '';
@@ -103,6 +117,8 @@
         return { type: 'gamemode_equals', value: field(block, 'MODE', 'SURVIVAL') };
       case 'mc_cond_world':
         return { type: 'world_equals', value: String(valueOf(block.getInputTargetBlock('VALUE'))) };
+      case 'mc_cond_enchant':
+        return { type: 'has_enchant', value: String(valueOf(block.getInputTargetBlock('VALUE'))) };
       case 'logic_boolean':
         return Boolean(valueOf(block));
       default:
@@ -207,6 +223,32 @@
         };
       case 'mc_actionbar':
         return { op: 'actionbar', text: String(valueOf(block.getInputTargetBlock('TEXT'))) };
+      case 'mc_apply_enchant':
+        return {
+          op: 'apply_enchant',
+          enchant: field(block, 'ENCHANT', '').trim().toLowerCase(),
+          level: Math.max(1, Number(field(block, 'LEVEL', '1')) || 1),
+        };
+      case 'mc_mcfunction':
+        return {
+          op: 'run_mcfunction',
+          mode: field(block, 'MODE', 'inline'),
+          text: String(valueOf(block.getInputTargetBlock('TEXT'))),
+        };
+      case 'mc_break_tree':
+        return { op: 'break_tree', limit: clampLimit(field(block, 'LIMIT', '64')) };
+      case 'mc_break_vein':
+        return { op: 'break_vein', limit: clampLimit(field(block, 'LIMIT', '64')) };
+      case 'mc_break_radius':
+        return {
+          op: 'break_radius',
+          radius: Math.max(0, Math.min(5, Number(field(block, 'RADIUS', '1')) || 0)),
+          limit: clampLimit(field(block, 'LIMIT', '64')),
+        };
+      case 'mc_open_gui':
+        return { op: 'open_gui', gui: String(valueOf(block.getInputTargetBlock('GUI'))) };
+      case 'mc_gui_give':
+        return { op: 'give_gui_item' };
       case 'mc_if':
         return {
           op: 'if',
@@ -226,14 +268,56 @@
     }
   }
 
+  function abilitiesFrom(block, warnings) {
+    const abilities = [];
+    let ability = block.getInputTargetBlock('ABILITIES');
+    let guard = 0;
+    while (ability && guard++ < 100) {
+      if (ability.type === 'mc_item_ability') {
+        abilities.push({
+          trigger: field(ability, 'TRIGGER', 'right_click'),
+          body: statementsFrom(ability, 'DO', warnings),
+        });
+      }
+      ability = ability.getNextBlock();
+    }
+    return abilities;
+  }
+
+  function guiSlotsFrom(block, warnings) {
+    const slots = [];
+    let slot = block.getInputTargetBlock('ITEMS');
+    let guard = 0;
+    while (slot && guard++ < 100) {
+      if (slot.type === 'mc_gui_slot') {
+        const index = Math.max(0, Math.min(53, Number(field(slot, 'SLOT', '0')) || 0));
+        slots.push({
+          slot: index,
+          item: field(slot, 'ITEM', '').trim(),
+          amount: Math.max(1, Math.min(64, Number(field(slot, 'AMOUNT', '1')) || 1)),
+          pickup: field(slot, 'PICKUP', 'false') === 'true',
+          onClick: field(slot, 'ONCLICK', 'none'),
+          target: field(slot, 'TARGET', '').trim(),
+          body: statementsFrom(slot, 'DO', warnings),
+        });
+      }
+      slot = slot.getNextBlock();
+    }
+    return slots;
+  }
+
   /* ---------- Compilação completa ---------- */
   function compile(workspace, meta) {
     const warnings = [];
     const commands = [];
     const events = [];
     const items = [];
+    const enchantments = [];
+    const guis = [];
     const commandNames = Object.create(null);
     const itemIds = Object.create(null);
+    const enchantIds = Object.create(null);
+    const guiIds = Object.create(null);
 
     const topBlocks = workspace.getTopBlocks(true);
     topBlocks.forEach(function (block) {
@@ -278,28 +362,62 @@
           }
           itemIds[id] = true;
           const loreText = field(block, 'LORE', '');
-          const abilities = [];
-          let ability = block.getInputTargetBlock('ABILITIES');
-          let guard = 0;
-          while (ability && guard++ < 100) {
-            if (ability.type === 'mc_item_ability') {
-              abilities.push({
-                trigger: field(ability, 'TRIGGER', 'right_click'),
-                body: statementsFrom(ability, 'DO', warnings),
-              });
-            }
-            ability = ability.getNextBlock();
-          }
           items.push({
             id: id,
             name: field(block, 'NAME', id),
             material: field(block, 'MATERIAL', 'STICK'),
             lore: loreText.split('|').map(function (s) { return s.trim(); }).filter(Boolean),
             amount: 1,
-            abilities: abilities,
+            enchantments: parseEnchants(field(block, 'ENCHANTS', '')),
+            abilities: abilitiesFrom(block, warnings),
           });
           break;
         }
+        case 'mc_custom_enchant': {
+          const id = field(block, 'ID', '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          if (!id) {
+            warnings.push('Encantamento sem id válido: "' + field(block, 'ID', '') + '"');
+            return;
+          }
+          if (enchantIds[id]) {
+            warnings.push('Id de encantamento duplicado: ' + id);
+            return;
+          }
+          enchantIds[id] = true;
+          enchantments.push({
+            id: id,
+            name: field(block, 'NAME', id),
+            apply: field(block, 'APPLY', 'item'),
+            target: field(block, 'TARGET', '').trim(),
+            maxLevel: Math.max(1, Math.min(10, Number(field(block, 'MAXLEVEL', '1')) || 1)),
+            abilities: abilitiesFrom(block, warnings),
+          });
+          break;
+        }
+        case 'mc_gui': {
+          const id = field(block, 'ID', '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          if (!id) {
+            warnings.push('Interface sem id válido: "' + field(block, 'ID', '') + '"');
+            return;
+          }
+          if (guiIds[id]) {
+            warnings.push('Id de interface duplicado: ' + id);
+            return;
+          }
+          guiIds[id] = true;
+          let slots = Math.round(Number(field(block, 'SLOTS', '27')) || 27);
+          slots = Math.max(9, Math.min(54, Math.round(slots / 9) * 9));
+          guis.push({
+            id: id,
+            title: field(block, 'TITLE', id),
+            slots: slots,
+            items: guiSlotsFrom(block, warnings),
+          });
+          break;
+        }
+        case 'mc_gui_slot':
+          warnings.push('Bloco de slot solto: coloque-o dentro de um bloco "Criar interface".');
+          break;
         case 'mc_item_ability':
           warnings.push('Bloco de habilidade solto: coloque-o dentro de um bloco "Criar item".');
           break;
@@ -322,6 +440,8 @@
       commands: commands,
       events: events,
       items: items,
+      enchantments: enchantments,
+      guis: guis,
     };
 
     return { ast: ast, warnings: warnings, count: topBlocks.length };

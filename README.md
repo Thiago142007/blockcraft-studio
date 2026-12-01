@@ -12,7 +12,9 @@ Crie plugins para **Minecraft Java (Bukkit / Spigot / Paper)** usando blocos vis
 Blocos no navegador (Blockly) → .mcplugin.json → motor no servidor (BlockCraftEngine)
 ```
 
-O site gera um arquivo JSON legível. No servidor, um único plugin (o motor) lê esse JSON e registra comandos, eventos e itens dinamicamente. Não é preciso compilar Java nem instalar nada no computador.
+O site gera um arquivo JSON legível. No servidor, um único plugin (o motor) lê esse JSON e registra comandos, eventos, itens, interfaces e encantamentos dinamicamente. Não é preciso compilar Java nem instalar nada no computador.
+
+> **Sincronização com o Cloudflare:** os arquivos web deste repositório foram sincronizados a partir da versão publicada em `blockcraft-studio.pages.dev` (cache `?v=7`). As classes compiladas mais recentes do motor — incluindo `GuiManager`, `MiningManager` e `EnchantmentManager` — estão em `js/engine-bytes.js`; a pasta `engine/` contém o código-fonte histórico das versões anteriores.
 
 ## Rodando o site
 
@@ -27,20 +29,24 @@ Acesse `http://localhost:8000`. Também é possível abrir `index.html` diretame
 
 ## Recursos
 
-- **Editor de blocos colorido** com categorias: comandos, eventos, itens, ações, lógica, condições, dados e texto.
+- **Editor de blocos colorido** com **54 blocos** em 11 categorias: comandos, eventos, itens, interfaces (GUI), ações, lógica, condições, dados, texto, números e mineração/encantamentos.
 - **Exportação de `.jar` executável**: o navegador empacota o motor + seu projeto em um plugin pronto para `plugins/`.
 - **Seleção da versão do Minecraft** antes de iniciar cada projeto (gravada no `api-version`).
 - **Todos os projetos salvos automaticamente** no navegador, sem precisar clicar em “Salvar”.
 - **Exportação/importação** de `.mcplugin.json` e salvamento local de projetos.
 - **Validação em tempo real** e preview do JSON gerado.
-- **6 tutoriais interativos**, cada um com botão para carregar o exemplo já montado no editor:
+- **10 tutoriais interativos**, cada um com botão para carregar o exemplo já montado no editor:
   - Seu primeiro comando `/ola`
   - Comando que dá um item
   - Item com habilidade (varinha que cura)
   - Mensagem de boas-vindas
   - Moderação automática do chat
   - Sistema VIP com título e habilidades
-- **Documentação** com referência de blocos, formato JSON, placeholders, instalação e FAQ.
+  - Derrubar árvores, veios e áreas
+  - Funções `.mcfunction`
+  - Encantamentos personalizados
+  - Criar interfaces (GUI)
+- **Documentação** com 14 seções: instalação, exportação de JAR, blocos, eventos, itens, ações, lógica, GUI, encantamentos, placeholders, formato JSON, solução de problemas e FAQ.
 - **Bilíngue**: português e inglês em toda a interface, tutoriais e documentação.
 
 ## Estrutura

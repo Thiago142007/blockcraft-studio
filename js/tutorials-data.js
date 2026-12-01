@@ -56,47 +56,56 @@
     {
       id: 'kit',
       level: 'beginner',
-      minutes: 6,
+      minutes: 9,
       icon: '🎁',
       example: 'kit',
-      title: { pt: 'Um comando que dá um item', en: 'A command that gives an item' },
+      title: { pt: 'Sistema de kits com interface', en: 'Kit system with a GUI' },
       desc: {
-        pt: 'Crie um item e um comando /kit que o entrega ao jogador.',
-        en: 'Create an item and a /kit command that hands it to the player.',
+        pt: 'Crie itens, monte uma interface protegida e abra tudo com um comando.',
+        en: 'Create items, build a protected interface and open it all with one command.',
       },
       objective: {
-        pt: 'O comando /kit deve dar um baú chamado "Kit Inicial" e avisar o jogador.',
-        en: 'The /kit command should give a chest named "Starter Kit" and notify the player.',
+        pt: '/kits abre uma janela com 9 slots. Clicar em um item protegido dá uma cópia infinitamente; o slot 8 fecha a janela.',
+        en: '/kits opens a 9-slot window. Clicking a protected item gives an infinite copy; slot 8 closes the window.',
+      },
+      guiPreview: {
+        title: { pt: 'Kits do Servidor', en: 'Server Kits' },
+        slots: 9,
+        items: [
+          { slot: 0, item: { pt: 'Kit Inicial', en: 'Starter Kit' }, pickup: false, onClick: 'give' },
+          { slot: 1, item: { pt: 'Kit VIP', en: 'VIP Kit' }, pickup: false, onClick: 'give' },
+          { slot: 8, item: { pt: 'Fechar', en: 'Close' }, pickup: false, onClick: 'close' },
+        ],
       },
       steps: [
         {
-          title: { pt: '1. Crie o item', en: '1. Create the item' },
-          text: { pt: 'Em Itens, pegue "Criar item". Preencha o nome, o id (ex.: kit_inicial) e escolha o material.', en: 'In Items, grab "Create item". Fill in the name, the id (e.g. starter_kit) and pick a material.' },
+          title: { pt: '1. Crie os itens', en: '1. Create the items' },
+          text: { pt: 'Em Itens, crie "kit_inicial" (CHEST) e "vip_kit" (DIAMOND_SWORD). O id é usado na interface.', en: 'In Items, create "kit_inicial" (CHEST) and "vip_kit" (DIAMOND_SWORD). The id is used in the interface.' },
         },
         {
-          title: { pt: '2. Escreva a descrição', en: '2. Write the lore' },
-          text: { pt: 'Use | para separar cada linha da descrição. Ex.: Linha 1|Linha 2.', en: 'Use | to separate lore lines. Ex.: Line 1|Line 2.' },
+          title: { pt: '2. Crie a interface', en: '2. Create the interface' },
+          text: { pt: 'Na categoria Interfaces, pegue "Criar interface". Use id kits, título §8Kits do Servidor e 9 slots.', en: 'In the Interfaces category, grab "Create interface". Use id kits, title §8Server Kits and 9 slots.' },
         },
         {
-          title: { pt: '3. Monte o comando', en: '3. Build the command' },
-          text: { pt: 'Crie um bloco de comando com o nome kit e coloque duas ações dentro dele.', en: 'Create a command block named kit and put two actions inside it.' },
+          title: { pt: '3. Configure os slots', en: '3. Configure the slots' },
+          text: { pt: 'Encaixe blocos "Item na interface": slot 0 com kit_inicial, slot 1 com vip_kit. Marque "não (protegido)" e "dar cópia do item".', en: 'Snap "Item in interface" blocks: slot 0 with kit_inicial, slot 1 with vip_kit. Set "no (protected)" and "give a copy".' },
         },
         {
-          title: { pt: '4. Avise e entregue', en: '4. Notify and give' },
-          text: { pt: 'A primeira ação é "Enviar mensagem". A segunda é "Dar item" com o mesmo id do item criado.', en: 'The first action is "Send message". The second is "Give item" with the same id as the created item.' },
+          title: { pt: '4. Botão de fechar', en: '4. Close button' },
+          text: { pt: 'No slot 8, use RED_STAINED_GLASS_PANE com "não (protegido)" e ação "fechar".', en: 'In slot 8, use RED_STAINED_GLASS_PANE with "no (protected)" and the "close" action.' },
         },
         {
-          title: { pt: '5. Teste no servidor', en: '5. Test on the server' },
-          text: { pt: 'Depois de recarregar, digite /kit. O baú vai para o inventário do jogador.', en: 'After reloading, type /kit. The chest goes straight into the player’s inventory.' },
+          title: { pt: '5. Abra com um comando', en: '5. Open with a command' },
+          text: { pt: 'Crie /kits e coloque a ação "Abrir interface" com o texto kits dentro dela.', en: 'Create /kits and put the "Open interface" action with the text kits inside it.' },
         },
       ],
       tip: {
-        pt: 'O id do item precisa ser igual nos dois blocos. Use letras minúsculas, números, _ e -.',
-        en: 'The item id must match in both blocks. Use lowercase letters, numbers, _ and -.',
+        pt: 'A prévia ao lado mostra a janela como ela aparece no jogo. Itens protegidos não podem ser arrastados; "dar cópia" deixa o kit disponível sempre.',
+        en: 'The preview shows the window as it appears in game. Protected items cannot be dragged; "give a copy" keeps the kit available forever.',
       },
       result: {
-        pt: 'O jogador recebe o item e lê uma mensagem de confirmação.',
-        en: 'The player receives the item and reads a confirmation message.',
+        pt: '/kits abre a janela, cada clique entrega o item e a janela permanece igual. O botão vermelho fecha.',
+        en: '/kits opens the window, each click delivers the item and the window stays the same. The red button closes it.',
       },
     },
     {
@@ -275,7 +284,220 @@
         en: 'The player sees the title, turns creative, gains XP and the sword shows the message on right click.',
       },
     },
+    {
+      id: 'tree',
+      level: 'intermediate',
+      minutes: 8,
+      icon: '🪓',
+      example: 'tree',
+      title: { pt: 'Encanto: derrubar a árvore inteira', en: 'Enchantment: chop the whole tree' },
+      desc: {
+        pt: 'Crie um encantamento personalizado que faz um machado derrubar a árvore inteira.',
+        en: 'Create a custom enchantment that lets an axe chop down the whole tree.',
+      },
+      objective: {
+        pt: 'Ao quebrar qualquer bloco de madeira com o machado, todos os blocos conectados da árvore são quebrados (limite 128).',
+        en: 'Breaking any wood block with the axe breaks all connected tree blocks (limit 128).',
+      },
+      steps: [
+        {
+          title: { pt: '1. Defina o encantamento', en: '1. Define the enchantment' },
+          text: { pt: 'Na categoria Encantos, pegue "Criar encantamento". Use id lenha_infinita, aplicar em "qualquer item" e alvo AXE.', en: 'In the Enchantments category, grab "Create enchantment". Use id lenha_infinita, apply to "any item" and target AXE.' },
+        },
+        {
+          title: { pt: '2. Adicione a habilidade', en: '2. Add the ability' },
+          text: { pt: 'Dentro do encanto, encaixe uma habilidade "ao quebrar bloco" com o bloco "Quebrar árvore inteira" (limite 128).', en: 'Inside the enchant, snap a "when breaking a block" ability with the "Break whole tree" block (limit 128).' },
+        },
+        {
+          title: { pt: '3. Crie o machado', en: '3. Create the axe' },
+          text: { pt: 'Em "Criar item", use material DIAMOND_AXE e preencha "encantos" com lenha_infinita:1.', en: 'In "Create item", use DIAMOND_AXE material and fill "enchants" with lenha_infinita:1.' },
+        },
+        {
+          title: { pt: '4. Entregue o item', en: '4. Give the item' },
+          text: { pt: 'Crie /machado com o bloco "Dar item" para testar no servidor.', en: 'Create /machado with a "Give item" block to test it on the server.' },
+        },
+      ],
+      tip: {
+        pt: 'O alvo AXE serve para qualquer machado. Use um id do seu item para limitar a um item específico; vazio vale para tudo.',
+        en: 'Target AXE matches any axe. Use your item id to limit it to one item; empty matches everything.',
+      },
+      result: {
+        pt: 'Um único golpe derruba tronco, galhos e folhas conectados, até o limite definido.',
+        en: 'A single hit breaks the connected logs, branches and leaves, up to the configured limit.',
+      },
+    },
+    {
+      id: 'vein',
+      level: 'intermediate',
+      minutes: 7,
+      icon: '⛏️',
+      example: 'vein',
+      title: { pt: 'Encanto: minerar o veio inteiro', en: 'Enchantment: mine the whole vein' },
+      desc: {
+        pt: 'Uma picareta que quebra minério conectado com um limite seguro.',
+        en: 'A pickaxe that breaks connected ore with a safe limit.',
+      },
+      objective: {
+        pt: 'Ao quebrar um minério, o veio inteiro do mesmo tipo é minerado (máximo 64 blocos).',
+        en: 'Breaking an ore mines the whole vein of the same type (max 64 blocks).',
+      },
+      steps: [
+        {
+          title: { pt: '1. Novo encantamento', en: '1. New enchantment' },
+          text: { pt: 'Crie o encanto veio_rapido com alvo PICKAXE.', en: 'Create the veio_rapido enchant with target PICKAXE.' },
+        },
+        {
+          title: { pt: '2. Habilidade de mineração', en: '2. Mining ability' },
+          text: { pt: 'Use "ao quebrar bloco" + "Quebrar veio inteiro" com limite 64.', en: 'Use "when breaking a block" + "Break whole vein" with limit 64.' },
+        },
+        {
+          title: { pt: '3. Aplique ao item', en: '3. Apply to the item' },
+          text: { pt: 'No item DIAMOND_PICKAXE, coloque veio_rapido:1 no campo "encantos".', en: 'On the DIAMOND_PICKAXE item, put veio_rapido:1 in the "enchants" field.' },
+        },
+      ],
+      tip: {
+        pt: 'Use o limite para controlar o impacto no servidor. Blocos de tipos diferentes não entram no mesmo veio.',
+        en: 'Use the limit to control server impact. Blocks of different types are not part of the same vein.',
+      },
+      result: {
+        pt: 'Um clique mineraliza o veio inteiro e todos os drops são entregues ao jogador.',
+        en: 'One click mines the whole vein and all drops are given to the player.',
+      },
+    },
+    {
+      id: 'radius',
+      level: 'intermediate',
+      minutes: 6,
+      icon: '🧱',
+      example: 'radius',
+      title: { pt: 'Ferramenta que quebra 3x3', en: 'Tool that breaks 3x3' },
+      desc: {
+        pt: 'Um encantamento de área para criar um martelo ou picareta 3x3.',
+        en: 'An area enchantment to create a 3x3 hammer or pickaxe.',
+      },
+      objective: {
+        pt: 'Cada bloco quebrado com a ferramenta também quebra os blocos vizinhos em uma área 3x3.',
+        en: 'Each block broken with the tool also breaks neighbouring blocks in a 3x3 area.',
+      },
+      steps: [
+        {
+          title: { pt: '1. Encanto de área', en: '1. Area enchant' },
+          text: { pt: 'Crie o encanto area3x3 aplicado a qualquer item (alvo vazio).', en: 'Create the area3x3 enchant applied to any item (empty target).' },
+        },
+        {
+          title: { pt: '2. Bloco de área', en: '2. Area block' },
+          text: { pt: 'Na habilidade "ao quebrar bloco", use "Quebrar área" com raio 1 e limite 9.', en: 'In the "when breaking a block" ability, use "Break area" with radius 1 and limit 9.' },
+        },
+        {
+          title: { pt: '3. Teste', en: '3. Test' },
+          text: { pt: 'Dê o item com /martelo e quebre um bloco para ver a área 3x3.', en: 'Give the item with /martelo and break a block to see the 3x3 area.' },
+        },
+      ],
+      tip: {
+        pt: 'Raio 2 gera 5x5. Aumente o limite junto com o raio para não deixar blocos sem quebrar.',
+        en: 'Radius 2 creates 5x5. Increase the limit along with the radius so no blocks are skipped.',
+      },
+      result: {
+        pt: 'A ferramenta abre um buraco 3x3 por clique, como um martelo de Minecraft.',
+        en: 'The tool digs a 3x3 hole per click, like a Minecraft hammer.',
+      },
+    },
+    {
+      id: 'functions',
+      level: 'intermediate',
+      minutes: 6,
+      icon: '📜',
+      example: 'functions',
+      title: { pt: 'Executando .mcfunction', en: 'Running .mcfunction' },
+      desc: {
+        pt: 'Rode vários comandos de uma vez ou deixe o jogador escrever o script no chat.',
+        en: 'Run several commands at once or let the player type the script in chat.',
+      },
+      objective: {
+        pt: '/power executa três comandos; /script pede no chat o texto do .mcfunction do jogador.',
+        en: '/power runs three commands; /script asks in chat for the player’s .mcfunction text.',
+      },
+      steps: [
+        {
+          title: { pt: '1. Comando de teste', en: '1. Test command' },
+          text: { pt: 'Crie /power com permissão op e encaixe "Executar .mcfunction" com origem "escrito aqui".', en: 'Create /power with op permission and snap "Run .mcfunction" with source "written here".' },
+        },
+        {
+          title: { pt: '2. Escreva os comandos', en: '2. Write the commands' },
+          text: { pt: 'No texto, use ; entre os comandos: say $player usou /power;give $player diamond 1.', en: 'In the text, use ; between commands: say $player used /power;give $player diamond 1.' },
+        },
+        {
+          title: { pt: '3. Script pelo chat', en: '3. Script from chat' },
+          text: { pt: 'Crie /script com o mesmo bloco, mas origem "pedir no chat".', en: 'Create /script with the same block, but source "ask in chat".' },
+        },
+      ],
+      tip: {
+        pt: 'Placeholders como $player, $arg0 e $x funcionam dentro das linhas do .mcfunction.',
+        en: 'Placeholders such as $player, $arg0 and $x work inside .mcfunction lines.',
+      },
+      result: {
+        pt: 'Vários comandos rodam em sequência como se fossem um arquivo de datapack.',
+        en: 'Several commands run in sequence as if they were a datapack file.',
+      },
+    },
   ];
+
+  const PREVIEWS = {
+    hello: [
+      { label: { pt: 'comando /ola', en: 'command /hello' }, colour: 'green' },
+      { label: { pt: 'ao executar → enviar mensagem', en: 'on execute → send message' }, colour: 'blue', indent: 18, connector: true },
+      { label: { pt: 'texto "Olá, $player!"', en: 'text "Hello, $player!"' }, colour: 'teal', indent: 36 },
+    ],
+    kit: [
+      { label: { pt: 'criar interface "kits" · 9 slots', en: 'create interface "kits" · 9 slots' }, colour: 'teal' },
+      { label: { pt: 'slot 0: kit_inicial → dar cópia', en: 'slot 0: kit_inicial → give copy' }, colour: 'teal', indent: 18, connector: true },
+      { label: { pt: 'slot 1: vip_kit → dar cópia', en: 'slot 1: vip_kit → give copy' }, colour: 'teal', indent: 18 },
+      { label: { pt: 'slot 8: vidro → fechar', en: 'slot 8: glass → close' }, colour: 'teal', indent: 18 },
+      { label: { pt: 'comando /kits → abrir interface', en: 'command /kits → open interface' }, colour: 'green' },
+    ],
+    wand: [
+      { label: { pt: 'criar item "Varinha Mágica"', en: 'create item "Magic Wand"' }, colour: 'purple' },
+      { label: { pt: 'ao clicar direito → curar', en: 'on right click → heal' }, colour: 'yellow', indent: 18, connector: true },
+      { label: { pt: 'ao clicar esquerdo → alimentar', en: 'on left click → feed' }, colour: 'yellow', indent: 18, connector: true },
+    ],
+    welcome: [
+      { label: { pt: 'quando jogador entra', en: 'when player joins' }, colour: 'yellow' },
+      { label: { pt: 'mensagem para todos → tocar som', en: 'message to all → play sound' }, colour: 'blue', indent: 18, connector: true },
+    ],
+    moderation: [
+      { label: { pt: 'quando jogador fala (filtro: palavrao)', en: 'when player chats (filter: badword)' }, colour: 'yellow' },
+      { label: { pt: 'expulsar jogador → avisar todos', en: 'kick player → warn everyone' }, colour: 'blue', indent: 18, connector: true },
+    ],
+    vip: [
+      { label: { pt: 'criar item "Espada VIP"', en: 'create item "VIP Sword"' }, colour: 'purple' },
+      { label: { pt: 'comando /vip (permissão vip.vip)', en: 'command /vip (permission vip.vip)' }, colour: 'green' },
+      { label: { pt: 'título → gamemode → XP → dar item', en: 'title → gamemode → XP → give item' }, colour: 'blue', indent: 18, connector: true },
+    ],
+    tree: [
+      { label: { pt: 'encanto "Lenha Infinita" (alvo AXE)', en: 'enchant "Endless Wood" (target AXE)' }, colour: 'pink' },
+      { label: { pt: 'ao quebrar bloco → quebrar árvore (128)', en: 'when breaking block → break tree (128)' }, colour: 'purple', indent: 18, connector: true },
+      { label: { pt: 'item "Machado da Floresta" · lenha_infinita:1', en: 'item "Forest Axe" · lenha_infinita:1' }, colour: 'purple' },
+    ],
+    vein: [
+      { label: { pt: 'encanto "Veio Rápido" (alvo PICKAXE)', en: 'enchant "Fast Vein" (target PICKAXE)' }, colour: 'pink' },
+      { label: { pt: 'ao quebrar bloco → quebrar veio (64)', en: 'when breaking block → break vein (64)' }, colour: 'purple', indent: 18, connector: true },
+      { label: { pt: 'item "Picareta do Veio" · veio_rapido:1', en: 'item "Vein Pickaxe" · veio_rapido:1' }, colour: 'purple' },
+    ],
+    radius: [
+      { label: { pt: 'encanto "Área 3x3" (qualquer item)', en: 'enchant "3x3 Area" (any item)' }, colour: 'pink' },
+      { label: { pt: 'ao quebrar bloco → quebrar área 3x3', en: 'when breaking block → break 3x3 area' }, colour: 'purple', indent: 18, connector: true },
+      { label: { pt: 'item "Martelo 3x3" · area3x3:1', en: 'item "3x3 Hammer" · area3x3:1' }, colour: 'purple' },
+    ],
+    functions: [
+      { label: { pt: 'comando /power (op)', en: 'command /power (op)' }, colour: 'green' },
+      { label: { pt: 'executar .mcfunction → say; give; playsound', en: 'run .mcfunction → say; give; playsound' }, colour: 'blue', indent: 18, connector: true },
+      { label: { pt: 'comando /script → pedir no chat', en: 'command /script → ask in chat' }, colour: 'green' },
+    ],
+  };
+
+  TUTORIALS.forEach(function (item) {
+    item.preview = PREVIEWS[item.example] || [];
+  });
 
   global.BlockCraftTutorials = TUTORIALS;
 })(window);

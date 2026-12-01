@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="BlockCraft Studio">
-        <span class="brand-mark">⛏</span>
+        <span class="brand-mark"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>
         <span class="brand-text">BlockCraft <strong>Studio</strong></span>
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
@@ -25,10 +25,10 @@
       </nav>
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" data-lang-btn="pt" title="Português">🇧🇷 <span>PT</span></button>
-          <button type="button" data-lang-btn="en" title="English">🇺🇸 <span>EN</span></button>
+          <button type="button" data-lang-btn="pt" title="Português"><span>PT</span></button>
+          <button type="button" data-lang-btn="en" title="English"><span>EN</span></button>
         </div>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
   </header>
@@ -78,10 +78,10 @@
           <p data-i18n="features.subtitle">Uma forma simples de transformar ideias em coisas que funcionam de verdade no seu servidor.</p>
         </div>
         <div class="features-grid">
-          <article class="feature-card"><span class="feature-icon">🧩</span><h3 data-i18n="feature1.title">Blocos estilo Scratch</h3><p data-i18n="feature1.desc">Arraste, conecte e configure. A lógica aparece na frente dos seus olhos, sem linhas de código.</p></article>
-          <article class="feature-card"><span class="feature-icon">⚙️</span><h3 data-i18n="feature2.title">Plugins de verdade</h3><p data-i18n="feature2.desc">Seus blocos viram um arquivo que o motor lê no servidor. Comandos, eventos e itens funcionando de verdade.</p></article>
-          <article class="feature-card"><span class="feature-icon">📚</span><h3 data-i18n="feature3.title">Aprenda enquanto cria</h3><p data-i18n="feature3.desc">Tutoriais passo a passo e documentação completa, em português e inglês.</p></article>
-          <article class="feature-card"><span class="feature-icon">☁️</span><h3 data-i18n="feature4.title">Sem instalar nada</h3><p data-i18n="feature4.desc">Tudo roda no navegador. Baixe o JSON, coloque na pasta do servidor e pronto.</p></article>
+          <article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h7v7H4zM13 12h7v7h-7zM13 5h7v4h-7zM8 12v3"/></svg></span><h3 data-i18n="feature1.title">Blocos estilo Scratch</h3><p data-i18n="feature1.desc">Arraste, conecte e configure. A lógica aparece na frente dos seus olhos, sem linhas de código.</p></article>
+          <article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01M12 7h5M12 17h5"/></svg></span><h3 data-i18n="feature2.title">Plugins de verdade</h3><p data-i18n="feature2.desc">Seus blocos viram um arquivo que o motor lê no servidor. Comandos, eventos e itens funcionando de verdade.</p></article>
+          <article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h7v16H5zM12 4h7v16h-7zM8 8h2M14 8h2"/></svg></span><h3 data-i18n="feature3.title">Aprenda enquanto cria</h3><p data-i18n="feature3.desc">Tutoriais passo a passo e documentação completa, em português e inglês.</p></article>
+          <article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18h10a4 4 0 0 0 0-8 5 5 0 0 0-9-1 4 4 0 0 0-1 9z"/></svg></span><h3 data-i18n="feature4.title">Sem instalar nada</h3><p data-i18n="feature4.desc">Tudo roda no navegador. Baixe o JSON, coloque na pasta do servidor e pronto.</p></article>
         </div>
       </div>
 
@@ -115,7 +115,7 @@
           <h1 data-i18n="editor.title">Editor de blocos</h1>
           <p data-i18n="editor.subtitle">Arraste blocos da esquerda e monte seu plugin.</p>
         </div>
-        <span class="editor-tip-chip">💡 <span data-i18n="editor.tip">Dica: blocos de comando, evento e item são a base.</span></span>
+        <span class="editor-tip-chip"><span data-i18n="editor.tip">Dica: blocos de comando, evento e item são a base.</span></span>
       </div>
 
       <div class="editor-shell">
@@ -143,9 +143,9 @@
             <button type="button" class="btn btn-sm" id="btnImport" data-i18n="editor.import">Importar</button>
             <button type="button" class="btn btn-sm" id="btnExport" data-i18n="editor.export">Exportar .json</button>
             <button type="button" class="btn btn-sm btn-primary" id="btnExportJar" data-i18n="editor.exportJar">Exportar .jar</button>
-            <button type="button" class="btn btn-sm icon-btn" id="btnUndo" data-i18n-title="editor.undo" title="Desfazer">↶</button>
-            <button type="button" class="btn btn-sm icon-btn" id="btnRedo" data-i18n-title="editor.redo" title="Refazer">↷</button>
-            <button type="button" class="btn btn-sm icon-btn danger" id="btnClear" data-i18n-title="editor.clear" title="Limpar tudo">🗑</button>
+            <button type="button" class="btn btn-sm icon-btn" id="btnUndo" data-i18n-title="editor.undo" title="Desfazer"><svg class="icon-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g fill="#35a7c9"><path d="M6 3h4v1H6z M5 4h2v1H5z M9 4h2v1H9z M4 5h2v1H4z M10 5h2v1h-2z M4 6h2v1H4z M11 6h2v1h-2z M4 7h1v2H4z M12 7h1v2h-1z M4 9h2v1H4z M10 9h2v1h-2z M5 10h2v1H5z M9 10h2v1H9z M6 11h4v1H6z M1 7h1v1H1z M2 6h1v3H2z M3 5h1v5H3z M4 6h1v3H4z"/></g><g fill="#24748f"><path d="M6 11h4v1H6z M12 7h1v2h-1z M11 6h2v1h-2z M10 9h2v1h-2z M5 10h2v1H5z M9 10h2v1H9z M3 9h1v1H3z M4 8h1v1H4z"/></g><g fill="#7fd4e8"><path d="M6 3h4v1H6z M5 4h1v1H5z M3 5h1v1H3z M2 6h1v1H2z M1 7h1v1H1z"/></g></svg></button>
+            <button type="button" class="btn btn-sm icon-btn" id="btnRedo" data-i18n-title="editor.redo" title="Refazer"><svg class="icon-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g transform="translate(16 0) scale(-1 1)"><g fill="#35a7c9"><path d="M6 3h4v1H6z M5 4h2v1H5z M9 4h2v1H9z M4 5h2v1H4z M10 5h2v1h-2z M4 6h2v1H4z M11 6h2v1h-2z M4 7h1v2H4z M12 7h1v2h-1z M4 9h2v1H4z M10 9h2v1h-2z M5 10h2v1H5z M9 10h2v1H9z M6 11h4v1H6z M1 7h1v1H1z M2 6h1v3H2z M3 5h1v5H3z M4 6h1v3H4z"/></g><g fill="#24748f"><path d="M6 11h4v1H6z M12 7h1v2h-1z M11 6h2v1h-2z M10 9h2v1h-2z M5 10h2v1H5z M9 10h2v1H9z M3 9h1v1H3z M4 8h1v1H4z"/></g><g fill="#7fd4e8"><path d="M6 3h4v1H6z M5 4h1v1H5z M3 5h1v1H3z M2 6h1v1H2z M1 7h1v1H1z"/></g></g></svg></button>
+            <button type="button" class="btn btn-sm icon-btn danger" id="btnClear" data-i18n-title="editor.clear" title="Limpar tudo"><svg class="icon-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g fill="#25292d"><path d="M6 3h1v1H6z M9 3h1v1H9z M3 4h10v1H3z M2 5h12v1H2z M3 7h10v1H3z M3 13h10v1H3z"/></g><g fill="#585f65"><path d="M3 6h10v1H3z M12 8h1v5h-1z M6 8h1v4H6z M9 8h1v4H9z M4 12h8v1H4z"/></g><g fill="#8b949b"><path d="M4 8h8v4H4z"/></g><g fill="#c5ccd2"><path d="M7 2h2v1H7z M3 5h10v1H3z M3 8h1v5H3z"/></g><g fill="#e9eef2"><path d="M4 5h2v1H4z"/></g></svg></button>
           </div>
         </div>
 
@@ -157,6 +157,10 @@
               <p id="statusText" class="status-text"></p>
               <div id="statusErrors" class="error-list"></div>
               <p class="blocks-counter"><span id="blocksCount">0</span> <span data-i18n="editor.blocks">blocos no projeto</span></p>
+            </div>
+            <div class="side-card gui-card" id="guiPreviewCard" hidden>
+              <div class="side-card-head"><strong data-i18n="editor.guiPreview">Prévia da interface</strong></div>
+              <div id="guiPreview"></div>
             </div>
             <div class="side-card preview-card">
               <div class="side-card-head"><strong data-i18n="editor.preview">JSON gerado</strong><button type="button" id="btnCopyJson" class="mini-btn" data-i18n="common.copy">Copiar</button></div>
@@ -207,7 +211,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <a class="brand" href="#home"><span class="brand-mark">⛏</span><span class="brand-text">BlockCraft <strong>Studio</strong></span></a>
+        <a class="brand" href="#home"><span class="brand-mark"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span><span class="brand-text">BlockCraft <strong>Studio</strong></span></a>
         <p data-i18n="footer.desc">Feito para quem tem ideias, não para quem decorou sintaxe.</p>
       </div>
       <div class="footer-links">
@@ -225,21 +229,21 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Blockly 11.2.2 (cópia local — funciona sem internet) -->
-  <script src="vendor/blockly/blockly_compressed.js"></script>
-  <script src="vendor/blockly/blocks_compressed.js"></script>
-  <script src="vendor/blockly/msg/en.js"></script>
+  <script src="vendor/blockly/blockly_compressed.js?v=7"></script>
+  <script src="vendor/blockly/blocks_compressed.js?v=7"></script>
+  <script src="vendor/blockly/msg/en.js?v=7"></script>
   <script>window.__blocklyEnMsg = Object.assign({}, Blockly.Msg);</script>
-  <script src="vendor/blockly/msg/pt-br.js"></script>
+  <script src="vendor/blockly/msg/pt-br.js?v=7"></script>
   <script>window.__blocklyPtMsg = Object.assign({}, Blockly.Msg);</script>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/blocks.js"></script>
-  <script src="js/compiler.js"></script>
-  <script src="js/examples.js"></script>
-  <script src="js/tutorials-data.js"></script>
-  <script src="js/docs-data.js"></script>
-  <script src="js/engine-bytes.js"></script>
-  <script src="js/jar-builder.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/i18n.js?v=7"></script>
+  <script src="js/blocks.js?v=7"></script>
+  <script src="js/compiler.js?v=7"></script>
+  <script src="js/examples.js?v=7"></script>
+  <script src="js/tutorials-data.js?v=7"></script>
+  <script src="js/docs-data.js?v=7"></script>
+  <script src="js/engine-bytes.js?v=7"></script>
+  <script src="js/jar-builder.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

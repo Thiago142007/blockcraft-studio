@@ -4,12 +4,20 @@
 
   function make(ws, type, fields, x, y) {
     const b = ws.newBlock(type);
-    if (!b.getSvgRoot()) b.initSvg();
+    if (typeof b.initSvg === 'function') {
+      try { b.initSvg(); } catch (e) { /* bloco já inicializado */ }
+    }
     b.render();
     Object.keys(fields || {}).forEach(function (key) {
       b.setFieldValue(String(fields[key]), key);
     });
-    if (typeof x === 'number') b.setPosition(x, y || 0);
+    if (typeof x === 'number') {
+      if (typeof b.moveTo === 'function' && global.Blockly && Blockly.utils && Blockly.utils.Coordinate) {
+        b.moveTo(new Blockly.utils.Coordinate(x, y || 0));
+      } else if (typeof b.moveBy === 'function') {
+        b.moveBy(x, y || 0);
+      }
+    }
     return b;
   }
 
@@ -46,17 +54,45 @@
     },
 
     kit: function (ws) {
+      const gui = make(ws, 'mc_gui', {
+        ID: 'kits', TITLE: '§8Kits do Servidor', SLOTS: 9,
+      }, 60, 60);
+
+      const slot1 = make(ws, 'mc_gui_slot', {
+        SLOT: 0, ITEM: 'kit_inicial', AMOUNT: 1, PICKUP: 'false', ONCLICK: 'give', TARGET: '',
+      });
+      const msg1 = make(ws, 'mc_say', { TARGET: 'player' });
+      into(msg1, 'TEXT', text(ws, '§aVocê recebeu o Kit Inicial!'));
+      into(slot1, 'DO', msg1);
+
+      const slot2 = make(ws, 'mc_gui_slot', {
+        SLOT: 1, ITEM: 'vip_kit', AMOUNT: 1, PICKUP: 'false', ONCLICK: 'give', TARGET: '',
+      });
+      const msg2 = make(ws, 'mc_say', { TARGET: 'player' });
+      into(msg2, 'TEXT', text(ws, '§dVocê recebeu o Kit VIP!'));
+      into(slot2, 'DO', msg2);
+
+      const slot3 = make(ws, 'mc_gui_slot', {
+        SLOT: 8, ITEM: 'RED_STAINED_GLASS_PANE', AMOUNT: 1,
+        PICKUP: 'false', ONCLICK: 'close', TARGET: '',
+      });
+      chain(slot1, slot2, slot3);
+      into(gui, 'ITEMS', slot1);
+
       const item = make(ws, 'mc_item', {
         NAME: 'Kit Inicial', ID: 'kit_inicial', MATERIAL: 'CHEST',
-        LORE: 'Um kit para começar|a automaticamente pelo /kit',
-      }, 60, 60);
-      const cmd = make(ws, 'mc_command', { NAME: 'kit', PERM: '' }, 60, 330);
-      const say = make(ws, 'mc_say', { TARGET: 'player' });
-      into(say, 'TEXT', text(ws, 'Aqui está seu kit, $player!'));
-      const give = make(ws, 'mc_give', { ITEM: 'kit_inicial', AMOUNT: 1 });
-      chain(say, give);
-      into(cmd, 'DO', say);
-      return 2;
+        LORE: 'Um kit para começar|Clique na interface para pegar',
+      }, 60, 400);
+      const vip = make(ws, 'mc_item', {
+        NAME: '§dKit VIP', ID: 'vip_kit', MATERIAL: 'DIAMOND_SWORD',
+        LORE: 'Kit para jogadores VIP',
+      }, 60, 660);
+
+      const cmd = make(ws, 'mc_command', { NAME: 'kits', PERM: '' }, 60, 920);
+      const open = make(ws, 'mc_open_gui');
+      into(open, 'GUI', text(ws, 'kits'));
+      into(cmd, 'DO', open);
+      return 4;
     },
 
     wand: function (ws) {
@@ -139,6 +175,88 @@
       into(iff, 'DO', msg);
       chain(title, mode, xp, give, iff);
       into(cmd, 'DO', title);
+      return 2;
+    },
+
+    tree: function (ws) {
+      const enchant = make(ws, 'mc_custom_enchant', {
+        ID: 'lenha_infinita', NAME: '§dLenha Infinita', APPLY: 'any',
+        TARGET: 'AXE', MAXLEVEL: 1,
+      }, 60, 60);
+      const ability = make(ws, 'mc_item_ability', { TRIGGER: 'block_break' });
+      const tree = make(ws, 'mc_break_tree', { LIMIT: 128 });
+      const msg = make(ws, 'mc_say', { TARGET: 'player' });
+      into(msg, 'TEXT', text(ws, '§aÁrvore derrubada com Lenha Infinita!'));
+      chain(tree, msg);
+      into(ability, 'DO', tree);
+      into(enchant, 'ABILITIES', ability);
+
+      const item = make(ws, 'mc_item', {
+        NAME: '§dMachado da Floresta', ID: 'machado_floresta', MATERIAL: 'DIAMOND_AXE',
+        LORE: 'Derruba a árvore inteira|Encanto: Lenha Infinita',
+        ENCHANTS: 'lenha_infinita:1',
+      }, 60, 360);
+
+      const cmd = make(ws, 'mc_command', { NAME: 'machado', PERM: '' }, 60, 620);
+      const give = make(ws, 'mc_give', { ITEM: 'machado_floresta', AMOUNT: 1 });
+      into(cmd, 'DO', give);
+      return 3;
+    },
+
+    vein: function (ws) {
+      const enchant = make(ws, 'mc_custom_enchant', {
+        ID: 'veio_rapido', NAME: '§bVeio Rápido', APPLY: 'any',
+        TARGET: 'PICKAXE', MAXLEVEL: 1,
+      }, 60, 60);
+      const ability = make(ws, 'mc_item_ability', { TRIGGER: 'block_break' });
+      const vein = make(ws, 'mc_break_vein', { LIMIT: 64 });
+      into(ability, 'DO', vein);
+      into(enchant, 'ABILITIES', ability);
+
+      const item = make(ws, 'mc_item', {
+        NAME: '§bPicareta do Veio', ID: 'picareta_veio', MATERIAL: 'DIAMOND_PICKAXE',
+        LORE: 'Quebra o veio inteiro (máx. 64 blocos)',
+        ENCHANTS: 'veio_rapido:1',
+      }, 60, 340);
+
+      const cmd = make(ws, 'mc_command', { NAME: 'picareta', PERM: '' }, 60, 580);
+      const give = make(ws, 'mc_give', { ITEM: 'picareta_veio', AMOUNT: 1 });
+      into(cmd, 'DO', give);
+      return 3;
+    },
+
+    radius: function (ws) {
+      const enchant = make(ws, 'mc_custom_enchant', {
+        ID: 'area3x3', NAME: '§eÁrea 3x3', APPLY: 'any',
+        TARGET: '', MAXLEVEL: 1,
+      }, 60, 60);
+      const ability = make(ws, 'mc_item_ability', { TRIGGER: 'block_break' });
+      const area = make(ws, 'mc_break_radius', { RADIUS: 1, LIMIT: 9 });
+      into(ability, 'DO', area);
+      into(enchant, 'ABILITIES', ability);
+
+      const item = make(ws, 'mc_item', {
+        NAME: '§eMartelo 3x3', ID: 'martelo3x3', MATERIAL: 'IRON_PICKAXE',
+        LORE: 'Quebra uma área 3x3 por bloco',
+        ENCHANTS: 'area3x3:1',
+      }, 60, 340);
+
+      const cmd = make(ws, 'mc_command', { NAME: 'martelo', PERM: '' }, 60, 580);
+      const give = make(ws, 'mc_give', { ITEM: 'martelo3x3', AMOUNT: 1 });
+      into(cmd, 'DO', give);
+      return 3;
+    },
+
+    functions: function (ws) {
+      const cmd = make(ws, 'mc_command', { NAME: 'power', PERM: 'op' }, 60, 60);
+      const fn = make(ws, 'mc_mcfunction', { MODE: 'inline' });
+      into(fn, 'TEXT', text(ws, 'say §6$player usou /power;give $player diamond 1;playsound entity.player.levelup master $player ~ ~ ~ 1 1'));
+      into(cmd, 'DO', fn);
+
+      const ask = make(ws, 'mc_command', { NAME: 'script', PERM: '' }, 60, 360);
+      const chat = make(ws, 'mc_mcfunction', { MODE: 'chat' });
+      into(chat, 'TEXT', text(ws, 'Digite no chat os comandos do seu .mcfunction (use ; entre eles).'));
+      into(ask, 'DO', chat);
       return 2;
     },
   };
