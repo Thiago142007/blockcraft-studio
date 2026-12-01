@@ -240,6 +240,22 @@
       },
     },
     {
+      id: 'systems',
+      title: { pt: 'Criando sistemas próprios', en: 'Building your own systems' },
+      body: {
+        pt: `<p>Use <code>Criar sistema</code> para definir um sistema com id e nome. Dentro dele, encadeie <code>Regra</code> blocos: cada regra escolhe um gatilho (entrar, chat, clique, dano), uma condição e ações.</p>
+        <h3>Variáveis salvas</h3><p><code>Salvar valor do jogador</code> e <code>Alterar valor salvo</code> guardam dados no PDC com a chave escolhida. Use <code>$state:chave</code> em mensagens e o bloco <code>valor salvo do jogador</code> em condições.</p>
+        <h3>Variáveis locais</h3><p><code>Definir variável local</code> dura apenas aquela execução e aparece como <code>$var:nome</code>. A diferença: <code>$state:</code> persiste, <code>$var:</code> não.</p>
+        <h3>Lógica avançada</h3><p>Use comparações, <code>e</code>/<code>ou</code>/<code>não</code>, listas e números aleatórios para montar condições complexas. <code>$random:1:10</code> sorteia um número.</p>
+        <h3>Editor de interfaces</h3><p>Clique em <strong>Editor de interfaces</strong> na barra do editor: escolha o título e o tamanho (9/27/54), clique num slot e configure material, nome, lore e ação. As interfaces criadas entram no projeto e aparecem em <code>guis[]</code>.</p>`,
+        en: `<p>Use <code>Create system</code> to define a system with id and name. Inside it, chain <code>Rule</code> blocks: each rule picks a trigger (join, chat, click, damage), a condition and actions.</p>
+        <h3>Saved variables</h3><p><code>Save player value</code> and <code>Change saved value</code> store data in the PDC under the chosen key. Use <code>$state:key</code> in messages and the <code>player saved value</code> block in conditions.</p>
+        <h3>Local variables</h3><p><code>Set local variable</code> lasts only for that execution and appears as <code>$var:name</code>. Difference: <code>$state:</code> persists, <code>$var:</code> does not.</p>
+        <h3>Advanced logic</h3><p>Use comparisons, <code>and</code>/<code>or</code>/<code>not</code>, lists and random numbers to build complex conditions. <code>$random:1:10</code> picks a number.</p>
+        <h3>Interface editor</h3><p>Click <strong>Interface editor</strong> in the editor toolbar: pick title and size (9/27/54), click a slot and set material, name, lore and action. Created interfaces go into the project as <code>guis[]</code>.</p>`,
+      },
+    },
+    {
       id: 'races',
       title: { pt: 'Raças e habilidades', en: 'Races and abilities' },
       body: {

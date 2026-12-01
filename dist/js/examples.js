@@ -312,6 +312,34 @@
       return 2;
     },
 
+    system: function (ws) {
+      const system = make(ws, 'mc_system', { ID: 'rpg', NAME: 'Meu RPG' }, 60, 60);
+
+      const joinRule = make(ws, 'mc_rule', { NAME: 'Iniciar mana', TRIGGER: 'join' });
+      const cond1 = make(ws, 'mc_cond_state', { KEY: 'mana', OP: 'eq' });
+      into(cond1, 'VALUE', text(ws, ''));
+      into(joinRule, 'COND', cond1);
+      const setMana = make(ws, 'mc_state_set', { KEY: 'mana' });
+      into(setMana, 'VALUE', text(ws, '10'));
+      const welcome = make(ws, 'mc_say', { TARGET: 'player' });
+      into(welcome, 'TEXT', text(ws, '§aMana inicial: $state:mana'));
+      chain(setMana, welcome);
+      into(joinRule, 'DO', setMana);
+
+      const chatRule = make(ws, 'mc_rule', { NAME: 'Ganhar mana', TRIGGER: 'chat' });
+      const always = make(ws, 'logic_boolean', { BOOL: 'TRUE' });
+      into(chatRule, 'COND', always);
+      const inc = make(ws, 'mc_state_inc', { KEY: 'mana', AMOUNT: 1 });
+      const msg = make(ws, 'mc_say', { TARGET: 'player' });
+      into(msg, 'TEXT', text(ws, 'Mana: $state:mana'));
+      chain(inc, msg);
+      into(chatRule, 'DO', inc);
+
+      chain(joinRule, chatRule);
+      into(system, 'RULES', joinRule);
+      return 1;
+    },
+
     projectile: function (ws) {
       const projectile = make(ws, 'mc_projectile', {
         ID: 'bola_fogo', DISPLAY: 'bola_fogo', SPEED: 1.2,

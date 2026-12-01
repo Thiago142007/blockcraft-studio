@@ -110,11 +110,21 @@ public final class ScriptRunner {
         return context.player.getTargetBlock((Set)null, 6);
     }
 
+    /** Executa uma regra genérica se a condição for verdadeira. */
+    public void checkRule(JsonObject rule, Context context) {
+        if (rule == null) return;
+        JsonObject condition = rule.has("condition") && rule.get("condition").isJsonObject()
+                ? rule.getAsJsonObject("condition") : null;
+        if (!evaluate(condition, context)) return;
+        run(rule.getAsJsonArray("actions"), context);
+    }
+
     public void run(JsonArray jsonArray, Context context) {
         if (jsonArray == null || !context.enterDepth()) {
             return;
         }
         try {
+            context.stateResolver = key -> plugin.getRpgManager().state(context.player, key);
             this.execute(jsonArray, context);
         }
         finally {
@@ -394,6 +404,29 @@ public final class ScriptRunner {
                 this.plugin.getDisplayManager().launch(this.str(jsonObject, "projectile"), context.player);
                 break;
             }
+            case "state_set": {
+                if (context.player != null) {
+                    plugin.getRpgManager().setState(context.player, this.str(jsonObject, "key"),
+                            String.valueOf(context.replace(String.valueOf(this.str(jsonObject, "value")))));
+                }
+                break;
+            }
+            case "state_inc": {
+                if (context.player != null) {
+                    String key = this.str(jsonObject, "key");
+                    double current = plugin.getRpgManager().stateNumber(context.player, key);
+                    double amount = this.dbl(jsonObject, "amount", 0);
+                    double result = current + amount;
+                    plugin.getRpgManager().setState(context.player, key,
+                            result == Math.rint(result) ? String.valueOf((long) result) : String.valueOf(result));
+                }
+                break;
+            }
+            case "var_set": {
+                context.variables.put(this.str(jsonObject, "name").toLowerCase(),
+                        context.replace(String.valueOf(this.str(jsonObject, "value"))));
+                break;
+            }
             default: {
                 this.plugin.getLogger().warning("Opera\u00e7\u00e3o desconhecida no script: " + string);
             }
@@ -456,8 +489,69 @@ public final class ScriptRunner {
             case "ability_ready": {
                 return true;
             }
+            case "state_equals": {
+                if (context.player == null) return false;
+                return plugin.getRpgManager().state(context.player, this.str(jsonObject, "key"))
+                        .equalsIgnoreCase(context.replace(this.str(jsonObject, "value")));
+            }
+            case "state_gte": {
+                if (context.player == null) return false;
+                return plugin.getRpgManager().stateNumber(context.player, this.str(jsonObject, "key"))
+                        >= parseNumber(context.replace(this.str(jsonObject, "value")));
+            }
+            case "state_lte": {
+                if (context.player == null) return false;
+                return plugin.getRpgManager().stateNumber(context.player, this.str(jsonObject, "key"))
+                        <= parseNumber(context.replace(this.str(jsonObject, "value")));
+            }
+            case "compare": {
+                Object left = valueOfCondition(this.str(jsonObject, "left"), context);
+                Object right = valueOfCondition(this.str(jsonObject, "right"), context);
+                return compare(this.str(jsonObject, "op"), left, right);
+            }
+            case "and": {
+                JsonObject a = jsonObject.has("left") && jsonObject.get("left").isJsonObject() ? jsonObject.getAsJsonObject("left") : null;
+                JsonObject b = jsonObject.has("right") && jsonObject.get("right").isJsonObject() ? jsonObject.getAsJsonObject("right") : null;
+                return evaluate(a, context) && evaluate(b, context);
+            }
+            case "or": {
+                JsonObject a = jsonObject.has("left") && jsonObject.get("left").isJsonObject() ? jsonObject.getAsJsonObject("left") : null;
+                JsonObject b = jsonObject.has("right") && jsonObject.get("right").isJsonObject() ? jsonObject.getAsJsonObject("right") : null;
+                return evaluate(a, context) || evaluate(b, context);
+            }
+            case "not": {
+                JsonObject inner = jsonObject.has("value") && jsonObject.get("value").isJsonObject() ? jsonObject.getAsJsonObject("value") : null;
+                return !evaluate(inner, context);
+            }
         }
         return false;
+    }
+
+    private double parseNumber(String value) {
+        try { return Double.parseDouble(value); } catch (NumberFormatException e) { return 0; }
+    }
+
+    private Object valueOfCondition(String raw, Context context) {
+        String value = context.replace(raw == null ? "" : raw);
+        if (value.matches("-?\\d+(\\.\\d+)?")) return parseNumber(value);
+        return value;
+    }
+
+    private boolean compare(String op, Object left, Object right) {
+        if (left instanceof Number || right instanceof Number) {
+            double a = left instanceof Number ? ((Number) left).doubleValue() : parseNumber(String.valueOf(left));
+            double b = right instanceof Number ? ((Number) right).doubleValue() : parseNumber(String.valueOf(right));
+            switch (op) {
+                case "gt": return a > b;
+                case "gte": return a >= b;
+                case "lt": return a < b;
+                case "lte": return a <= b;
+                case "neq": return a != b;
+                default: return a == b;
+            }
+        }
+        boolean equal = String.valueOf(left).equalsIgnoreCase(String.valueOf(right));
+        return "neq".equals(op) ? !equal : equal;
     }
 
     private double coordinate(String string, double d) {

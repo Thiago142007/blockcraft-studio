@@ -15,11 +15,53 @@ public final class RpgManager {
 
     private final BlockCraftEngine plugin;
     private final NamespacedKey key;
+    private final NamespacedKey stateKey;
     private final Map<String, JsonObject> races = new LinkedHashMap<>();
 
     public RpgManager(BlockCraftEngine plugin) {
         this.plugin = plugin;
         this.key = new NamespacedKey((Plugin) plugin, "race");
+        this.stateKey = new NamespacedKey((Plugin) plugin, "states");
+    }
+
+    /** Valor persistente genérico por jogador. */
+    public String state(Player player, String key) {
+        if (player == null || key == null) return "";
+        return decode(player).get(key.toLowerCase());
+    }
+
+    public void setState(Player player, String key, String value) {
+        if (player == null || key == null) return;
+        Map<String, String> data = decode(player);
+        data.put(key.toLowerCase(), value == null ? "" : value);
+        encode(player, data);
+    }
+
+    public double stateNumber(Player player, String key) {
+        try { return Double.parseDouble(state(player, key)); }
+        catch (NumberFormatException exception) { return 0; }
+    }
+
+    private Map<String, String> decode(Player player) {
+        Map<String, String> result = new LinkedHashMap<>();
+        if (!player.getPersistentDataContainer().has(stateKey, PersistentDataType.STRING)) return result;
+        String raw = player.getPersistentDataContainer().get(stateKey, PersistentDataType.STRING);
+        if (raw == null) return result;
+        for (String part : raw.split(";")) {
+            int at = part.indexOf(':');
+            if (at < 1) continue;
+            result.put(part.substring(0, at), part.substring(at + 1));
+        }
+        return result;
+    }
+
+    private void encode(Player player, Map<String, String> data) {
+        StringBuilder builder = new StringBuilder();
+        for (Map.Entry<String, String> entry : data.entrySet()) {
+            if (builder.length() > 0) builder.append(';');
+            builder.append(entry.getKey()).append(':').append(entry.getValue());
+        }
+        player.getPersistentDataContainer().set(stateKey, PersistentDataType.STRING, builder.toString());
     }
 
     public Map<String, JsonObject> getRaces() { return races; }

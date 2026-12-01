@@ -31,6 +31,7 @@ public final class BlockCraftEngine extends JavaPlugin {
     private final Map<String, JsonObject> itemDefs = new LinkedHashMap<>();
     private final Map<String, JsonObject> enchantDefs = new LinkedHashMap<>();
     private final Map<String, JsonObject> guiDefs = new LinkedHashMap<>();
+    private final List<JsonObject> systems = new ArrayList<>();
 
     private CommandRegistrar registrar;
     private ItemManager itemManager;
@@ -63,6 +64,7 @@ public final class BlockCraftEngine extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ListenerHub(this), this);
         getServer().getPluginManager().registerEvents(abilityManager, this);
         getServer().getPluginManager().registerEvents(displayManager, this);
+        getServer().getPluginManager().registerEvents(new SystemHub(this), this);
         Objects.requireNonNull(getCommand("blockcraft")).setExecutor(this::handleEngineCommand);
 
         loadAll();
@@ -91,6 +93,7 @@ public final class BlockCraftEngine extends JavaPlugin {
     public JsonObject getGuiDef(String id) { return id == null ? null : guiDefs.get(id.toLowerCase()); }
     public JsonObject getItemDef(String id) { return itemDefs.get(id); }
     public List<JsonObject> getLoadedPlugins() { return Collections.unmodifiableList(loadedPlugins); }
+    public List<JsonObject> getSystems() { return Collections.unmodifiableList(systems); }
 
     /** Recarrega o projeto embutido e todos os JSONs da pasta. */
     public void loadAll() {
@@ -99,6 +102,7 @@ public final class BlockCraftEngine extends JavaPlugin {
         itemDefs.clear();
         enchantDefs.clear();
         guiDefs.clear();
+        systems.clear();
         rpgManager.clear();
         abilityManager.clear();
         displayManager.clearDefinitions();
@@ -139,6 +143,13 @@ public final class BlockCraftEngine extends JavaPlugin {
         readMap(root.getAsJsonArray("abilities"), abilityManager.getDefinitions(), true);
         readMap(root.getAsJsonArray("displays"), displayManager.getDefinitions(), true);
         readMap(root.getAsJsonArray("projectiles"), displayManager.getProjectiles(), true);
+
+        JsonArray systemArray = root.getAsJsonArray("systems");
+        if (systemArray != null) {
+            for (JsonElement element : systemArray) {
+                if (element.isJsonObject()) systems.add(element.getAsJsonObject());
+            }
+        }
 
         JsonArray abilities = root.getAsJsonArray("abilities");
         if (abilities != null) {

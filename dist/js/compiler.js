@@ -75,6 +75,40 @@
         if (op === 'POWER') return Math.pow(a, b);
         return a + b;
       }
+      case 'mc_var_get':
+        return '$var:' + field(block, 'NAME', '').trim().toLowerCase();
+      case 'variables_get': {
+        const model = block.getFieldValue('VAR');
+        const name = model && model.name ? model.name : String(model || '');
+        return '$var:' + name.trim().toLowerCase();
+      }
+      case 'math_random_int': {
+        const min = Number(valueOf(block.getInputTargetBlock('FROM'))) || 0;
+        const max = Number(valueOf(block.getInputTargetBlock('TO'))) || 1;
+        return '$random:' + min + ':' + max;
+      }
+      case 'lists_create_with': {
+        const items = [];
+        for (let i = 0; i < 20; i++) {
+          const target = block.getInputTargetBlock('ADD' + i);
+          if (!target) break;
+          items.push(valueOf(target));
+        }
+        return items;
+      }
+      case 'lists_length': {
+        const list = valueOf(block.getInputTargetBlock('LIST'));
+        return Array.isArray(list) ? list.length : 0;
+      }
+      case 'lists_getIndex': {
+        const list = valueOf(block.getInputTargetBlock('LIST'));
+        const index = Number(valueOf(block.getInputTargetBlock('AT'))) || 0;
+        return Array.isArray(list) ? list[Math.max(0, Math.min(list.length - 1, index))] : '';
+      }
+      case 'text_length': {
+        const text = String(valueOf(block.getInputTargetBlock('VALUE')));
+        return text.length;
+      }
       case 'logic_boolean':
         return field(block, 'BOOL', 'FALSE') === 'TRUE';
       default: {
@@ -125,6 +159,34 @@
         return { type: 'display_exists', value: String(valueOf(block.getInputTargetBlock('VALUE'))).trim() };
       case 'mc_trigger_test':
         return { type: 'ability_ready' };
+      case 'mc_cond_state': {
+        const op = field(block, 'OP', 'eq');
+        return {
+          type: op === 'gte' ? 'state_gte' : op === 'lte' ? 'state_lte' : 'state_equals',
+          key: field(block, 'KEY', '').trim().toLowerCase(),
+          value: String(valueOf(block.getInputTargetBlock('VALUE'))),
+        };
+      }
+      case 'logic_compare': {
+        const op = field(block, 'OP', 'EQ');
+        const map = { EQ: 'eq', NEQ: 'neq', LT: 'lt', LTE: 'lte', GT: 'gt', GTE: 'gte' };
+        return {
+          type: 'compare',
+          op: map[op] || 'eq',
+          left: valueOf(block.getInputTargetBlock('A')),
+          right: valueOf(block.getInputTargetBlock('B')),
+        };
+      }
+      case 'logic_operation': {
+        const op = field(block, 'OP', 'AND') === 'OR' ? 'or' : 'and';
+        return {
+          type: op,
+          left: conditionOf(block.getInputTargetBlock('A')),
+          right: conditionOf(block.getInputTargetBlock('B')),
+        };
+      }
+      case 'logic_negate':
+        return { type: 'not', value: conditionOf(block.getInputTargetBlock('BOOL')) };
       case 'logic_boolean':
         return Boolean(valueOf(block));
       default:
@@ -292,6 +354,46 @@
         return { op: 'display_remove', display: field(block, 'DISPLAY', '') };
       case 'mc_launch_projectile':
         return { op: 'launch_projectile', projectile: field(block, 'PROJECTILE', '') };
+      case 'mc_state_set':
+        return {
+          op: 'state_set',
+          key: field(block, 'KEY', '').trim().toLowerCase(),
+          value: valueOf(block.getInputTargetBlock('VALUE')),
+        };
+      case 'mc_state_inc':
+        return {
+          op: 'state_inc',
+          key: field(block, 'KEY', '').trim().toLowerCase(),
+          amount: Number(field(block, 'AMOUNT', '1')) || 0,
+        };
+      case 'mc_var_set':
+        return {
+          op: 'var_set',
+          name: field(block, 'NAME', '').trim().toLowerCase(),
+          value: valueOf(block.getInputTargetBlock('VALUE')),
+        };
+      case 'variables_set': {
+        const model = block.getFieldValue('VAR');
+        const name = model && model.name ? model.name : String(model || '');
+        return {
+          op: 'var_set',
+          name: name.trim().toLowerCase(),
+          value: valueOf(block.getInputTargetBlock('VALUE')),
+        };
+      }
+      case 'controls_if':
+        return {
+          op: 'if',
+          condition: conditionOf(block.getInputTargetBlock('IF0')),
+          then: statementsFrom(block, 'DO0', warnings),
+          else: statementsFrom(block, 'ELSE', warnings),
+        };
+      case 'controls_repeat_ext':
+        return {
+          op: 'repeat',
+          count: Math.max(1, Math.min(20, Number(valueOf(block.getInputTargetBlock('TIMES'))) || 1)),
+          body: statementsFrom(block, 'DO', warnings),
+        };
       case 'mc_if':
         return {
           op: 'if',
@@ -356,11 +458,12 @@
     const events = [];
     const items = [];
     const enchantments = [];
-    const guis = [];
+    const guis = (meta && Array.isArray(meta.customGuis)) ? meta.customGuis.slice() : [];
     const races = [];
     const abilities = [];
     const displays = [];
     const projectiles = [];
+    const systems = [];
     const commandNames = Object.create(null);
     const itemIds = Object.create(null);
     const enchantIds = Object.create(null);
@@ -495,6 +598,29 @@
         case 'mc_race_ability':
           warnings.push('Bloco de habilidade de raça solto: coloque-o dentro de "Criar raça".');
           break;
+        case 'mc_system': {
+          const id = field(block, 'ID', '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          if (!id) { warnings.push('Sistema sem id válido.'); return; }
+          const rules = [];
+          let rule = block.getInputTargetBlock('RULES');
+          let guard = 0;
+          while (rule && guard++ < 100) {
+            if (rule.type === 'mc_rule') {
+              rules.push({
+                name: field(rule, 'NAME', 'Regra'),
+                trigger: field(rule, 'TRIGGER', 'join'),
+                condition: conditionOf(rule.getInputTargetBlock('COND')),
+                actions: statementsFrom(rule, 'DO', warnings),
+              });
+            }
+            rule = rule.getNextBlock();
+          }
+          systems.push({ id: id, name: field(block, 'NAME', id), rules: rules });
+          break;
+        }
+        case 'mc_rule':
+          warnings.push('Bloco de regra solto: coloque-o dentro de "Criar sistema".');
+          break;
         case 'mc_ability': {
           const id = field(block, 'ID', '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
           if (!id) { warnings.push('Habilidade sem id válido.'); return; }
@@ -566,6 +692,7 @@
       abilities: abilities,
       displays: displays,
       projectiles: projectiles,
+      systems: systems,
     };
 
     return { ast: ast, warnings: warnings, count: topBlocks.length };

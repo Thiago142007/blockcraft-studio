@@ -23,6 +23,8 @@ public final class Context {
     public String itemId = "";
     public String raceId = "";
     public String abilityId = "";
+    public java.util.Map<String, Object> variables = new java.util.HashMap<>();
+    public java.util.function.Function<String, String> stateResolver;
     private int operations = 0;
     private int depth = 0;
 
@@ -55,6 +57,38 @@ public final class Context {
         string2 = string2.replace("$argc", String.valueOf(this.args.length));
         string2 = string2.replace("$race", this.raceId == null ? "" : this.raceId);
         string2 = string2.replace("$ability", this.abilityId == null ? "" : this.abilityId);
+        if (string2.contains("$state:")) {
+            java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("\\$state:([a-zA-Z0-9_-]+)").matcher(string2);
+            StringBuffer buffer = new StringBuffer();
+            while (matcher.find()) {
+                String value = stateResolver == null ? "" : stateResolver.apply(matcher.group(1));
+                matcher.appendReplacement(buffer, java.util.regex.Matcher.quoteReplacement(value == null ? "" : value));
+            }
+            matcher.appendTail(buffer);
+            string2 = buffer.toString();
+        }
+        if (string2.contains("$var:")) {
+            java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("\\$var:([a-zA-Z0-9_-]+)").matcher(string2);
+            StringBuffer buffer = new StringBuffer();
+            while (matcher.find()) {
+                Object value = this.variables.get(matcher.group(1));
+                matcher.appendReplacement(buffer, java.util.regex.Matcher.quoteReplacement(value == null ? "" : String.valueOf(value)));
+            }
+            matcher.appendTail(buffer);
+            string2 = buffer.toString();
+        }
+        if (string2.contains("$random:")) {
+            java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("\\$random:(-?\\d+):(-?\\d+)").matcher(string2);
+            StringBuffer buffer = new StringBuffer();
+            while (matcher.find()) {
+                int min = Integer.parseInt(matcher.group(1));
+                int max = Integer.parseInt(matcher.group(2));
+                int value = min >= max ? min : min + (int)(Math.random() * (max - min + 1));
+                matcher.appendReplacement(buffer, String.valueOf(value));
+            }
+            matcher.appendTail(buffer);
+            string2 = buffer.toString();
+        }
         for (int i = 0; i < this.args.length; ++i) {
             string2 = string2.replace("$arg" + i, this.args[i]);
         }

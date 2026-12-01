@@ -41,6 +41,7 @@
     currentProjectId: null,
     gameVersion: '1.20.1',
     versionGateShown: false,
+    customGuis: [],
   };
 
   const STORAGE_PROJECTS = 'blockcraft.projects';
@@ -81,6 +82,7 @@
       version: ($('#projectVersion').value || '').trim() || '1.0.0',
       author: ($('#projectAuthor').value || '').trim(),
       gameVersion: ($('#gameVersion').value || '').trim() || '1.20.1',
+      customGuis: state.customGuis.slice(),
     };
   }
 
@@ -247,6 +249,7 @@
       gameVersion: ast.minecraftVersion,
       updatedAt: new Date().toLocaleString(),
       workspace: ast.workspace,
+      customGuis: state.customGuis.slice(),
       meta: { name: ast.name, version: ast.version, author: ast.author },
     };
     const list = readProjects().filter(function (p) { return p.id !== state.currentProjectId; });
@@ -267,6 +270,7 @@
   function actionNew() {
     if (!state.workspace) return;
     state.currentProjectId = null;
+    state.customGuis = [];
     state.workspace.clear();
     $('#projectName').value = t('editor.untitled');
     $('#projectVersion').value = '1.0.0';
@@ -321,6 +325,7 @@
       $('#projectVersion').value = data.version || '1.0.0';
       $('#projectAuthor').value = data.author || '';
       if (data.minecraftVersion || data.gameVersion) $('#gameVersion').value = data.minecraftVersion || data.gameVersion;
+      state.customGuis = (data.guis || []).slice();
       refresh();
       toast(t('editor.imported'));
     };
@@ -336,6 +341,7 @@
       $('#projectAuthor').value = project.meta.author || '';
     }
     if (project.gameVersion) $('#gameVersion').value = project.gameVersion;
+    state.customGuis = (project.customGuis || []).slice();
     refresh();
   }
 
@@ -429,6 +435,158 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Editor visual de interfaces                                         */
+  /* ------------------------------------------------------------------ */
+  function showGuiEditor(editId) {
+    const existing = editId ? state.customGuis.find(function (g) { return g.id === editId; }) : null;
+    const draft = existing
+      ? JSON.parse(JSON.stringify(existing))
+      : { id: 'menu_' + Date.now(), title: t('gui.new'), slots: 27, items: {} };
+    let selected = 0;
+
+    const actions = [
+      ['none', '—'], ['give', t('gui.give')], ['open_gui', t('gui.open')],
+      ['close', t('gui.close')], ['message', t('gui.message')], ['command', t('gui.command')],
+    ];
+
+    function gridHtml() {
+      let html = '<div class="gui-grid">';
+      for (let i = 0; i < draft.slots; i++) {
+        html += '<button type="button" data-slot="' + i + '" class="' +
+          (draft.items[i] ? 'filled' : '') + (i === selected ? ' selected' : '') + '">' + (i + 1) + '</button>';
+      }
+      return html + '</div>';
+    }
+
+    function currentItem() { return draft.items[selected] || {}; }
+
+    function formHtml() {
+      const item = currentItem();
+      const options = actions.map(function (a) {
+        return '<option value="' + a[0] + '"' + ((item.onClick || 'none') === a[0] ? ' selected' : '') + '>' + a[1] + '</option>';
+      }).join('');
+      return '<div class="gui-form">' +
+        '<label>' + t('gui.material') + '<input id="guiMaterial" value="' + escapeHtml(item.material || 'STONE') + '"></label>' +
+        '<label>' + t('gui.name') + '<input id="guiName" value="' + escapeHtml(item.name || '') + '"></label>' +
+        '<label>' + t('gui.lore') + '<input id="guiLore" value="' + escapeHtml(item.lore || '') + '"></label>' +
+        '<label>' + t('gui.action') + '<select id="guiAction">' + options + '</select></label>' +
+        '<label>' + t('gui.param') + '<input id="guiParam" value="' + escapeHtml(item.target || item.param || '') + '"></label>' +
+        '<button type="button" class="btn btn-sm" id="guiSaveSlot">' + t('gui.saveSlot') + '</button>' +
+        '<p class="preview-hint" id="guiSlotHint">' + t('gui.pick') + '</p>' +
+        '</div>';
+    }
+
+    function listHtml() {
+      if (!state.customGuis.length) return '';
+      return '<div class="gui-list"><strong>' + t('gui.list') + '</strong>' +
+        state.customGuis.map(function (g) {
+          return '<div class="project-row"><div class="proj-info"><strong>' + escapeHtml(g.title || g.id) + '</strong>' +
+            '<small>' + g.slots + ' slots · ' + escapeHtml(g.id) + '</small></div>' +
+            '<button class="btn btn-sm" data-gui-edit="' + escapeHtml(g.id) + '">' + t('gui.edit') + '</button>' +
+            '<button class="btn btn-sm danger" data-gui-del="' + escapeHtml(g.id) + '">🗑</button></div>';
+        }).join('') + '</div>';
+    }
+
+    openModal(
+      '<div class="modal-head"><div><h2>' + t('gui.editor') + '</h2><p>' + t('editor.subtitle') + '</p></div>' +
+      '<button class="modal-close" aria-label="' + t('common.close') + '">✕</button></div>' +
+      '<div class="modal-body">' +
+      '<div class="gui-form" style="margin-bottom:14px"><label>' + t('gui.title') +
+      '<input id="guiTitle" value="' + escapeHtml(draft.title) + '"></label>' +
+      '<label>' + t('gui.slots') + '<select id="guiSlots">' +
+      [9, 27, 54].map(function (n) { return '<option value="' + n + '"' + (draft.slots === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
+      '</select></label></div>' +
+      '<div class="gui-editor-layout"><div>' + gridHtml() + '</div>' + formHtml() + '</div>' +
+      listHtml() + '</div>' +
+      '<div class="modal-foot"><button class="btn" data-gui-new>' + t('gui.new') + '</button>' +
+      '<button class="btn btn-primary" id="guiSaveGui">' + t('gui.saveGui') + '</button></div>'
+    );
+
+    function bindSlotButtons() {
+      $$('[data-slot]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selected = Number(btn.getAttribute('data-slot'));
+          $$('[data-slot]').forEach(function (b) { b.classList.toggle('selected', b === btn); });
+          const item = currentItem();
+          $('#guiMaterial').value = item.material || 'STONE';
+          $('#guiName').value = item.name || '';
+          $('#guiLore').value = item.lore || '';
+          $('#guiAction').value = item.onClick || 'none';
+          $('#guiParam').value = item.target || item.param || '';
+        });
+      });
+    }
+    bindSlotButtons();
+
+    $('#guiSaveSlot').addEventListener('click', function () {
+      const action = $('#guiAction').value;
+      const param = $('#guiParam').value.trim();
+      let onClick = action;
+      let body = [];
+      let target = param;
+      if (action === 'message') {
+        onClick = 'run';
+        body = [{ op: 'send_message', target: 'player', text: param }];
+      } else if (action === 'command') {
+        onClick = 'run';
+        body = [{ op: 'console_command', command: param }];
+      }
+      draft.items[selected] = {
+        slot: selected,
+        item: $('#guiMaterial').value.trim(),
+        material: $('#guiMaterial').value.trim(),
+        name: $('#guiName').value.trim(),
+        lore: $('#guiLore').value.trim().split('|').map(function (s) { return s.trim(); }).filter(Boolean),
+        pickup: false,
+        onClick: onClick,
+        target: target,
+        param: param,
+        body: body,
+      };
+      const btn = document.querySelector('[data-slot="' + selected + '"]');
+      if (btn) btn.classList.add('filled');
+      $('#guiSlotHint').textContent = t('common.saved');
+    });
+
+    $('#guiSlots').addEventListener('change', function () {
+      draft.slots = Number($('#guiSlots').value);
+      showGuiEditorFromDraft(draft);
+    });
+    $('#guiTitle').addEventListener('input', function () { draft.title = $('#guiTitle').value; });
+
+    $('#guiSaveGui').addEventListener('click', function () {
+      draft.title = $('#guiTitle').value.trim() || draft.id;
+      draft.slots = Number($('#guiSlots').value);
+      const list = state.customGuis.filter(function (g) { return g.id !== draft.id; });
+      list.push(draft);
+      state.customGuis = list;
+      closeModal();
+      refresh();
+      toast(t('editor.saved'));
+    });
+
+    $('[data-gui-new]') && $('[data-gui-new]').addEventListener('click', function () { showGuiEditor(); });
+    $$('[data-gui-edit]').forEach(function (btn) {
+      btn.addEventListener('click', function () { showGuiEditor(btn.getAttribute('data-gui-edit')); });
+    });
+    $$('[data-gui-del]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const id = btn.getAttribute('data-gui-del');
+        state.customGuis = state.customGuis.filter(function (g) { return g.id !== id; });
+        showGuiEditor();
+        refresh();
+      });
+    });
+
+    function showGuiEditorFromDraft(next) {
+      const saved = state.customGuis.filter(function (g) { return g.id !== draft.id; });
+      saved.push(draft);
+      state.customGuis = saved;
+      showGuiEditor(next.id);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Tutoriais                                                           */
   /* ------------------------------------------------------------------ */
   function langValue(value) {
@@ -511,6 +669,7 @@
       if (id === 'raceability') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Race with Ability' : 'Raça com Habilidade';
       if (id === 'abilities') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Abilities and Shortcuts' : 'Habilidades e Atalhos';
       if (id === 'projectile') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Display Projectiles' : 'Projéteis com Display';
+      if (id === 'system') $('#projectName').value = window.I18N.getLang() === 'en' ? 'My First System' : 'Meu Primeiro Sistema';
       if (id === 'tree') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Tree Enchant' : 'Encanto da Árvore';
       if (id === 'vein') $('#projectName').value = window.I18N.getLang() === 'en' ? 'Vein Miner' : 'Minerador de Veios';
       if (id === 'radius') $('#projectName').value = window.I18N.getLang() === 'en' ? '3x3 Hammer' : 'Martelo 3x3';
@@ -599,6 +758,7 @@
     $('#btnNew').addEventListener('click', actionNew);
     $('#btnSave').addEventListener('click', actionSave);
     $('#btnProjects').addEventListener('click', showProjects);
+    $('#btnGuiEditor').addEventListener('click', function () { showGuiEditor(); });
     $('#btnExport').addEventListener('click', actionExport);
     $('#btnExportJar').addEventListener('click', actionExportJar);
     $('#btnImport').addEventListener('click', function () { $('#importFile').click(); });

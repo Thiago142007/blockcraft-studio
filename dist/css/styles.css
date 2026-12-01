@@ -433,6 +433,24 @@ button { cursor: pointer; }
 .doc-callout { padding: 13px 16px; border-radius: 10px; background: rgba(214,216,218,.1); border: 1px solid rgba(214,216,218,.25); margin: 16px 0; font-size: 13.5px; }
 .doc-warning { background: rgba(191,195,199,.08); border-color: rgba(191,195,199,.25); }
 
+/* ---------- Editor visual de interfaces ---------- */
+.gui-editor-layout { display: grid; grid-template-columns: 1fr 230px; gap: 18px; }
+.gui-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.gui-grid button {
+  aspect-ratio: 1; border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--muted); border-radius: 5px; font-size: 11px; transition: .15s;
+}
+.gui-grid button:hover { border-color: var(--primary-2); color: var(--text); }
+.gui-grid button.filled { background: #3a4a63; color: #fff; }
+.gui-grid button.selected { outline: 2px solid var(--primary-2); }
+.gui-form { display: flex; flex-direction: column; gap: 8px; }
+.gui-form label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted); }
+.gui-form input, .gui-form select {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 7px; padding: 7px 9px; font-size: 12px;
+}
+.gui-list { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px);

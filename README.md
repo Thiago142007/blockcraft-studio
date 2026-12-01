@@ -29,13 +29,15 @@ Acesse `http://localhost:8000`. Também é possível abrir `index.html` diretame
 
 ## Recursos
 
-- **Editor de blocos colorido** com **66 blocos** em 14 categorias: comandos, eventos, itens, interfaces (GUI), raças, habilidades, displays, ações, lógica, condições, dados, texto, números e mineração/encantamentos.
+- **Editor de blocos colorido** com **75 blocos customizados + blocos padrão** em 18 categorias: sistemas, variáveis, listas, lógica avançada, comandos, eventos, itens, interfaces, raças, habilidades, displays, ações, condições, dados, texto e números.
+- **Criação livre de sistemas**: defina seu próprio sistema com regras (gatilho → condição → ações), variáveis salvas por jogador (`$state:`) e variáveis locais (`$var:`).
+- **Editor visual de interfaces**: monte menus clicando em slots, com material, nome, lore e ação por slot.
 - **Exportação de `.jar` executável**: o navegador empacota o motor + seu projeto em um plugin pronto para `plugins/`.
 - **Seleção da versão do Minecraft** antes de iniciar cada projeto (gravada no `api-version`).
 - **Todos os projetos salvos automaticamente** no navegador, sem precisar clicar em “Salvar”.
 - **Exportação/importação** de `.mcplugin.json` e salvamento local de projetos.
 - **Validação em tempo real** e preview do JSON gerado.
-- **14 tutoriais interativos**, cada um com botão para carregar o exemplo já montado no editor:
+- **15 tutoriais interativos**, cada um com botão para carregar o exemplo já montado no editor:
   - Seu primeiro comando `/ola`
   - Comando que dá um item
   - Item com habilidade (varinha que cura)
@@ -49,7 +51,8 @@ Acesse `http://localhost:8000`. Também é possível abrir `index.html` diretame
   - Criar raças e raças com habilidades
   - Habilidades por atalho e clique sem item
   - Projéteis com block display
-- **Documentação** com 16 seções: instalação, exportação de JAR, blocos, eventos, itens, ações, lógica, GUI, encantamentos, raças/habilidades, displays/projéteis, placeholders, formato JSON, solução de problemas e FAQ.
+  - Criando seu próprio sistema
+- **Documentação** com 17 seções: instalação, exportação de JAR, sistemas próprios, blocos, eventos, itens, ações, lógica, GUI, encantamentos, raças/habilidades, displays/projéteis, placeholders, formato JSON, solução de problemas e FAQ.
 - **Bilíngue**: português e inglês em toda a interface, tutoriais e documentação.
 
 ## Estrutura

@@ -525,6 +525,28 @@
       tip: { pt: 'Projéteis são limitados a 400 ticks e desaparecem ao bater em bloco ou entidade.', en: 'Projectiles last up to 400 ticks and disappear on hitting a block or entity.' },
       result: { pt: 'Uma bola de fogo brilhante voa na direção do olhar e aplica dano/efeito.', en: 'A glowing fireball flies in the look direction and applies damage/effect.' },
     },
+    {
+      id: 'system',
+      level: 'intermediate',
+      minutes: 8,
+      icon: '⚙️',
+      example: 'system',
+      title: { pt: 'Criando seu próprio sistema', en: 'Creating your own system' },
+      desc: { pt: 'Use regras e variáveis salvas para montar um sistema do zero.', en: 'Use rules and saved variables to build a system from scratch.' },
+      objective: {
+        pt: 'Criar um sistema "RPG" que dá 10 de mana ao entrar e +1 ao falar no chat.',
+        en: 'Create an "RPG" system that gives 10 mana on join and +1 on chat.',
+      },
+      steps: [
+        { title: { pt: '1. Novo sistema', en: '1. New system' }, text: { pt: 'Na categoria Sistemas, pegue "Criar sistema" com id rpg.', en: 'In the Systems category, grab "Create system" with id rpg.' } },
+        { title: { pt: '2. Regra de entrada', en: '2. Join rule' }, text: { pt: 'Encaixe uma regra com gatilho "jogador entra" e condição "valor salvo do jogador mana é igual a".', en: 'Snap a rule with "player joins" trigger and "player saved value mana equals" condition.' } },
+        { title: { pt: '3. Ações', en: '3. Actions' }, text: { pt: 'Dentro da regra: "Salvar valor do jogador" mana = 10 e mensagem com $state:mana.', en: 'Inside the rule: "Save player value" mana = 10 and a message with $state:mana.' } },
+        { title: { pt: '4. Regra do chat', en: '4. Chat rule' }, text: { pt: 'Crie outra regra com gatilho chat e ação "Alterar valor salvo" +1.', en: 'Create another rule with chat trigger and "Change saved value" +1.' } },
+        { title: { pt: '5. Interfaces visuais', en: '5. Visual interfaces' }, text: { pt: 'Clique em "Editor de interfaces" na barra para montar menus arrastando slots.', en: 'Click "Interface editor" in the toolbar to build menus by arranging slots.' } },
+      ],
+      tip: { pt: '$state:mana mostra o valor salvo. $var:contador funciona só durante a execução.', en: '$state:mana shows the saved value. $var:counter works only during execution.' },
+      result: { pt: 'O valor de mana persiste entre reconexões e pode ser usado em condições.', en: 'Mana persists across reconnects and can be used in conditions.' },
+    },
   ];
 
   const PREVIEWS = {
@@ -597,6 +619,11 @@
       { label: { pt: 'criar projétil "bola_fogo"', en: 'create projectile "fireball"' }, colour: 'teal' },
       { label: { pt: 'display FIRE · velocidade 1.2 · dano 6', en: 'FIRE display · speed 1.2 · damage 6' }, colour: 'blue', indent: 18, connector: true },
       { label: { pt: 'comando /atirar → lançar projétil', en: 'command /shoot → launch projectile' }, colour: 'green' },
+    ],
+    system: [
+      { label: { pt: 'criar sistema "rpg"', en: 'create system "rpg"' }, colour: 'pink' },
+      { label: { pt: 'regra entrada → salvar mana = 10', en: 'join rule → save mana = 10' }, colour: 'blue', indent: 18, connector: true },
+      { label: { pt: 'regra chat → mana +1', en: 'chat rule → mana +1' }, colour: 'blue', indent: 18 },
     ],
   };
 

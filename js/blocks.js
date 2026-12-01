@@ -98,6 +98,28 @@
       'blk.launchProjectile': 'Lançar projétil',
       'blk.condRace': 'jogador é da raça',
       'blk.condDisplay': 'block display existe',
+      'blk.system': 'Criar sistema',
+      'blk.systemId': 'id do sistema',
+      'blk.systemName': 'nome',
+      'blk.rules': 'regras',
+      'blk.rule': 'Regra',
+      'blk.ruleName': 'nome da regra',
+      'blk.when': 'quando',
+      'blk.stateSet': 'Salvar valor do jogador',
+      'blk.stateKey': 'chave',
+      'blk.stateValue': 'valor',
+      'blk.stateInc': 'Alterar valor salvo',
+      'blk.stateAmount': 'quantidade',
+      'blk.condState': 'valor salvo do jogador',
+      'blk.varSet': 'Definir variável local',
+      'blk.varGet': 'variável local',
+      'blk.opEqual': 'é igual a',
+      'blk.opGte': 'é maior ou igual a',
+      'blk.opLte': 'é menor ou igual a',
+      'cat.systems': 'Sistemas',
+      'cat.variables': 'Variáveis',
+      'cat.lists': 'Listas',
+      'cat.advanced': 'Lógica avançada',
       'blk.customEnchant': 'Criar encantamento',
       'blk.enchantId': 'id',
       'blk.enchantName': 'nome',
@@ -294,6 +316,28 @@
       'blk.launchProjectile': 'Launch projectile',
       'blk.condRace': 'player is race',
       'blk.condDisplay': 'block display exists',
+      'blk.system': 'Create system',
+      'blk.systemId': 'system id',
+      'blk.systemName': 'name',
+      'blk.rules': 'rules',
+      'blk.rule': 'Rule',
+      'blk.ruleName': 'rule name',
+      'blk.when': 'when',
+      'blk.stateSet': 'Save player value',
+      'blk.stateKey': 'key',
+      'blk.stateValue': 'value',
+      'blk.stateInc': 'Change saved value',
+      'blk.stateAmount': 'amount',
+      'blk.condState': 'player saved value',
+      'blk.varSet': 'Set local variable',
+      'blk.varGet': 'local variable',
+      'blk.opEqual': 'equals',
+      'blk.opGte': 'is greater than or equal to',
+      'blk.opLte': 'is less than or equal to',
+      'cat.systems': 'Systems',
+      'cat.variables': 'Variables',
+      'cat.lists': 'Lists',
+      'cat.advanced': 'Advanced logic',
       'blk.customEnchant': 'Create enchantment',
       'blk.enchantId': 'id',
       'blk.enchantName': 'name',
@@ -431,6 +475,7 @@
     race: '#d2691e',
     ability: '#e0447a',
     display: '#1e90a0',
+    system: '#b5651d',
     action: '#2b7fc4',
     data: '#3fa39b',
     condition: '#c45f92',
@@ -1307,6 +1352,105 @@
         tooltip: L('blk.condDisplay'),
         helpUrl: '',
       },
+
+      /* ---------- Sistemas genéricos ---------- */
+      {
+        type: 'mc_system',
+        message0: L('blk.system') + ' %1  ' + L('blk.systemName') + ': %2  ' + L('blk.rules') + ' %3',
+        args0: [
+          { type: 'field_input', name: 'ID', text: 'rpg' },
+          { type: 'field_input', name: 'NAME', text: 'Meu RPG' },
+          { type: 'input_statement', name: 'RULES' },
+        ],
+        colour: COLOURS.system,
+        tooltip: L('blk.system'),
+        helpUrl: '',
+      },
+      {
+        type: 'mc_rule',
+        message0: L('blk.rule') + ' %1  ' + L('blk.when') + ' %2 ' + L('blk.if') + ' %3  ' + L('blk.do') + ' %4',
+        args0: [
+          { type: 'field_input', name: 'NAME', text: 'Regra 1' },
+          {
+            type: 'field_dropdown', name: 'TRIGGER', options: [
+              [L('trig.join'), 'join'], [L('evt.chat'), 'chat'],
+              [L('trig.left'), 'click'], [L('trig.damage'), 'damage'],
+            ],
+          },
+          { type: 'input_value', name: 'COND', check: 'Boolean' },
+          { type: 'input_statement', name: 'DO' },
+        ],
+        previousStatement: 'RULE',
+        nextStatement: 'RULE',
+        colour: COLOURS.system,
+        tooltip: L('blk.rule'),
+        helpUrl: '',
+      },
+      {
+        type: 'mc_state_set',
+        message0: L('blk.stateSet') + ' %1 = %2',
+        args0: [
+          { type: 'field_input', name: 'KEY', text: 'mana' },
+          { type: 'input_value', name: 'VALUE', check: 'String' },
+        ],
+        previousStatement: null,
+        nextStatement: null,
+        colour: COLOURS.system,
+        tooltip: L('blk.stateSet'),
+        helpUrl: '',
+      },
+      {
+        type: 'mc_state_inc',
+        message0: L('blk.stateInc') + ' %1  ' + L('blk.stateAmount') + ': %2',
+        args0: [
+          { type: 'field_input', name: 'KEY', text: 'mana' },
+          { type: 'field_number', name: 'AMOUNT', value: 1, min: -1000, max: 1000, precision: 1 },
+        ],
+        previousStatement: null,
+        nextStatement: null,
+        colour: COLOURS.system,
+        tooltip: L('blk.stateInc'),
+        helpUrl: '',
+      },
+      {
+        type: 'mc_cond_state',
+        message0: L('blk.condState') + ' %1 %2 %3',
+        args0: [
+          { type: 'field_input', name: 'KEY', text: 'mana' },
+          {
+            type: 'field_dropdown', name: 'OP', options: [
+              [L('blk.opEqual'), 'eq'], [L('blk.opGte'), 'gte'], [L('blk.opLte'), 'lte'],
+            ],
+          },
+          { type: 'input_value', name: 'VALUE', check: 'String' },
+        ],
+        output: 'Boolean',
+        colour: COLOURS.condition,
+        tooltip: L('blk.condState'),
+        helpUrl: '',
+      },
+      {
+        type: 'mc_var_set',
+        message0: L('blk.varSet') + ' %1 = %2',
+        args0: [
+          { type: 'field_input', name: 'NAME', text: 'contador' },
+          { type: 'input_value', name: 'VALUE', check: 'String' },
+        ],
+        previousStatement: null,
+        nextStatement: null,
+        colour: COLOURS.variables || COLOURS.data,
+        tooltip: L('blk.varSet'),
+        helpUrl: '',
+      },
+      {
+        type: 'mc_var_get',
+        message0: L('blk.varGet') + ' %1',
+        args0: [{ type: 'field_input', name: 'NAME', text: 'contador' }],
+        output: 'String',
+        colour: COLOURS.variables || COLOURS.data,
+        tooltip: L('blk.varGet'),
+        helpUrl: '',
+      },
     ];
   }
 
@@ -1330,6 +1474,20 @@
       cat(L('cat.displays'), COLOURS.display, [
         'mc_display_create', 'mc_display_style', 'mc_display_move',
         'mc_display_remove', 'mc_projectile',
+      ]) +
+      cat(L('cat.systems'), COLOURS.system, [
+        'mc_system', 'mc_rule', 'mc_state_set', 'mc_state_inc', 'mc_var_set',
+      ]) +
+      cat(L('cat.advanced'), COLOURS.logic, [
+        'controls_if', 'controls_repeat_ext', 'logic_compare',
+        'logic_operation', 'logic_negate', 'logic_boolean',
+      ]) +
+      cat(L('cat.variables'), '#a53d3d', [
+        'variables_get', 'variables_set', 'mc_var_get', 'mc_var_set',
+        'mc_state_set', 'mc_state_inc',
+      ]) +
+      cat(L('cat.lists'), '#a67b3d', [
+        'lists_create_with', 'lists_getIndex', 'lists_setIndex', 'lists_length',
       ]) +
       cat(L('cat.actions'), COLOURS.action, [
         'mc_say', 'mc_title', 'mc_actionbar', 'mc_give', 'mc_console',
