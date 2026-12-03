@@ -1097,7 +1097,7 @@
       },
       {
         type: 'mc_cond_enchant',
-        message0: L('blk.condEnchant') + ' %1  ' + L('blk.condEnchantValue') + ': %2',
+        message0: L('blk.condEnchant') + ' %1',
         args0: [{ type: 'input_value', name: 'VALUE', check: 'String' }],
         output: 'Boolean',
         colour: COLOURS.condition,
