@@ -126,7 +126,7 @@
       trashcan: true,
       scrollbars: true,
       sounds: false,
-      zoom: { controls: true, wheel: true, startScale: 0.82, maxScale: 1.6, minScale: 0.4, scaleSpeed: 1.15 },
+      zoom: { controls: false, wheel: true, startScale: 0.82, maxScale: 1.6, minScale: 0.4, scaleSpeed: 1.15 },
       grid: { spacing: 20, length: 3, colour: '#ccc', snap: true },
       move: { scrollbars: true, drag: true, wheel: true },
     };
@@ -152,7 +152,55 @@
       catch (e) { console.warn('Não foi possível restaurar o workspace', e); }
     }
     state.workspace.addChangeListener(onWorkspaceChange);
+    enableTouchContextMenu(state.workspace);
     refresh();
+  }
+
+  /** No celular/tablet, segurar um bloco (sem arrastar) abre o menu de contexto. */
+  function enableTouchContextMenu(workspace) {
+    const svg = workspace.getSvgRoot && workspace.getSvgRoot();
+    if (!svg) return;
+    let timer = null;
+    let startX = 0;
+    let startY = 0;
+    let pressedBlock = null;
+
+    svg.addEventListener('pointerdown', function (event) {
+      if (event.pointerType !== 'touch') return;
+      const element = event.target.closest && event.target.closest('[data-id]');
+      if (!element) return;
+      pressedBlock = workspace.getBlockById(element.getAttribute('data-id'));
+      if (!pressedBlock) return;
+      startX = event.clientX;
+      startY = event.clientY;
+      const originalEvent = event;
+      timer = setTimeout(function () {
+        timer = null;
+        if (!pressedBlock) return;
+        try {
+          pressedBlock.showContextMenu(originalEvent);
+        } catch (error) {
+          console.warn('Não foi possível abrir o menu de contexto:', error);
+        }
+      }, 550);
+    }, true);
+
+    svg.addEventListener('pointermove', function (event) {
+      if (event.pointerType !== 'touch' || !timer) return;
+      if (Math.abs(event.clientX - startX) > 8 || Math.abs(event.clientY - startY) > 8) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    }, true);
+
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (name) {
+      svg.addEventListener(name, function (event) {
+        if (event.pointerType !== 'touch') return;
+        clearTimeout(timer);
+        timer = null;
+        pressedBlock = null;
+      }, true);
+    });
   }
 
   function onWorkspaceChange(event) {
