@@ -827,7 +827,7 @@
       },
       {
         type: 'mc_cond_chance',
-        message0: L('blk.condChance') + ' %1%',
+        message0: L('blk.condChance') + ' %1 por cento',
         args0: [{ type: 'field_number', name: 'PERCENT', value: 50, min: 0, max: 100, precision: 1 }],
         output: 'Boolean',
         colour: COLOURS.condition,
